@@ -171,6 +171,22 @@ def _page_faq() -> dict:
             "<p>Public browser-based jailbreaks reach up to <strong>14.42</strong> via <strong>ElNino</strong> (<code>14.00 – 14.42</code>), with <strong>ReLapse</strong> covering <code>6.00 – 13.60</code> and <strong>UMTX2</strong> covering <code>1.00 – 5.50</code>. Firmware above <strong>14.42</strong> currently has no public jailbreak.</p>",
         ),
         faq_item(
+            "Can you jailbreak PS5 14.42, 14.40, or 14.20?",
+            "<p><strong>Yes.</strong> <strong>WebKit + ElNino</strong> supports PS5, PS5 Slim, and PS5 Pro firmware <code>14.00</code>, <code>14.10</code>, <code>14.20</code>, <code>14.22</code>, <code>14.23</code>, <code>14.40</code>, and <code>14.42</code>. Follow the <a href='webkit-elnino.html'>PS5 14.00–14.42 ElNino jailbreak guide</a>, install <code>ELNA00001</code> for offline launches, and pair it with <a href='https://github.com/Fenix46/kstuff-ng-14.xx' target='_blank' rel='noopener'>Fenix46/kstuff-ng-14.xx</a> (not the 1.00–13.60 build).</p>",
+        ),
+        faq_item(
+            "Does PS5 have permanent CFW (Custom Firmware)?",
+            "<p><strong>No.</strong> Because Sony's boot chain remains cryptographically verified, there is no permanent PS5 CFW that persists across full reboots. Instead, modern PS5 setups use a volatile, memory-resident <strong>HEN (Homebrew Enabler)</strong> stack — <strong>nanoDNS</strong>, <strong>ShadowMount+</strong>, <strong>kstuff-ng</strong>, and <strong>BFpilot</strong> — kept active between sessions with Rest Mode.</p>",
+        ),
+        faq_item(
+            "What is the best PS5 DNS to block system updates?",
+            "<p>For daily offline use after installing a WebKit or ElNino Autoloader, loopback <strong>Primary DNS <code>127.0.0.1</code> / Secondary <code>0.0.0.0</code></strong> paired with <strong>nanoDNS</strong> is the safest choice because blocking runs locally on-console. For one-time User's Guide redirects, use <strong>Nomadic DNS</strong> (<code>62.210.38.117</code> / <code>45.56.67.85</code>) on 1.00–5.50 or <strong>ElNino DNS</strong> (<code>151.80.59.238</code> / <code>45.56.67.85</code>) on 14.00–14.42. See <a href='blocking-updates.html'>Blocking Updates</a> for full steps.</p>",
+        ),
+        faq_item(
+            "How do PS5 FPKGs and ShadowMount+ backups work?",
+            "<p><strong>kstuff-ng</strong> enables fake-signed executables (FSELFs) and FPKGs in memory, while <strong>ShadowMount+</strong> scans <code>/data/homebrew/</code> and <code>/mnt/usb0/homebrew/</code> (or <code>/mnt/usb1/homebrew/</code>) one level deep to auto-mount legitimate game backups and container formats (UFS, exFAT, PFS, <code>.ffpkg</code>, <code>.ffpfs</code>). Always load <strong>ShadowMount+</strong> <em>before</em> <strong>kstuff-ng</strong> with a 2–3 second delay in PS5 Payload Manager's Autoload tab.</p>",
+        ),
+        faq_item(
             "Which exploit should I use — WebKit, ElNino, Y2JB, or Lua?",
             "<p><strong>Start with the WebKit / User's Guide path</strong> matching your firmware: <a href='webkit-umtx.html'>WebKit + UMTX2</a> for <strong>1.00 – 5.50</strong>, <a href='webkit-relapse.html'>WebKit + ReLapse</a> for <strong>6.00 – 13.60</strong>, and <a href='webkit-elnino.html'>WebKit + ElNino</a> for <strong>14.00 – 14.42</strong>. All three support offline home screen autoloader apps launching <strong>PS5 Payload Manager</strong>. Y2JB and Lua are optional alternatives.</p>",
         ),
@@ -212,7 +228,7 @@ def _page_faq() -> dict:
         ),
         faq_item(
             "Does this work on PS5 Digital Edition and PS5 Pro?",
-            "<p>Yes, on exploitable firmware (<strong>1.00 – 13.60</strong>). All paths in this guide (<strong>WebKit + UMTX2</strong>, <strong>Y2JB Autoloader</strong>, and <strong>Lua Autoloader</strong>) work across Launch, Slim, Pro, Disc, and Digital Edition consoles with no disc drive required.</p>",
+            "<p>Yes, on exploitable firmware (<strong>1.00 – 14.42</strong>). All paths in this guide (<strong>WebKit + UMTX2</strong>, <strong>WebKit + ReLapse</strong>, <strong>WebKit + ElNino</strong>, plus optional <strong>Y2JB Autoloader</strong> and <strong>Lua Autoloader</strong>) work across Launch, Slim, Pro, Disc, and Digital Edition consoles with no disc drive required.</p>",
         ),
         faq_item(
             "Does this guide support piracy or provide copyrighted games?",
@@ -237,6 +253,7 @@ def _page_faq() -> dict:
         "priority": 0.85,
         "section_label": "Extras & Reference",
         "is_home": False,
+        "show_updated": True,
         "body": body,
     }
 
@@ -383,6 +400,7 @@ def _page_troubleshooting() -> dict:
         "priority": 0.8,
         "section_label": "Extras & Reference",
         "is_home": False,
+        "show_updated": True,
         "body": body,
     }
 
@@ -570,6 +588,39 @@ def _page_privacy_policy() -> dict:
         "body": body,
     }
 
+
+def _page_404() -> dict:
+    body = """
+<p>The page you requested could not be found. It may have been moved, renamed, or the link may have a typo.</p>
+<div class="hero-actions" style="margin: 18px 0 24px;">
+  <button type="button" class="btn btn-primary" data-open-search>Search the Guide (Ctrl+K)</button>
+  <a class="btn btn-secondary" href="index.html">Go to Home</a>
+</div>
+<h2>Popular PS5 Jailbreak Guides</h2>
+<ul>
+  <li><a href="get-started.html">Get Started — Firmware Compatibility Finder (1.00–14.42)</a></li>
+  <li><a href="webkit-umtx.html">WebKit + UMTX2 Guide (1.00–5.50)</a></li>
+  <li><a href="webkit-relapse.html">WebKit + ReLapse Guide (6.00–13.60)</a></li>
+  <li><a href="webkit-elnino.html">WebKit + ElNino Guide (14.00–14.42)</a></li>
+  <li><a href="faq.html">FAQ — Downgrading, CFW vs HEN, DNS &amp; FPKGs</a></li>
+  <li><a href="site-navigation.html">Complete Site Navigation</a></li>
+</ul>
+"""
+    return {
+        "slug": "404.html",
+        "title": "Page Not Found",
+        "seo_title": "404 — Page Not Found | PS5 Hacks Guide",
+        "description": "Page not found on PS5 Hacks Guide. Search or jump straight to PS5 jailbreak guides for firmware 1.00–14.42.",
+        "keywords": ["PS5 Hacks Guide", "404"],
+        "schema_type": "TechArticle",
+        "robots_meta": "noindex, follow",
+        "section_label": None,
+        "is_home": False,
+        "body": body,
+    }
+
+
+PAGE_404 = _page_404()
 
 PAGES_REFERENCE = [
     _page_payload_manager(),

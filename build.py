@@ -22,7 +22,7 @@ from src.layout import (
 )
 from src.pages_exploits import PAGES_EXPLOITS
 from src.pages_guide import PAGES_GUIDE
-from src.pages_reference import PAGES_REFERENCE
+from src.pages_reference import PAGE_404, PAGES_REFERENCE
 
 ALL_PAGES = PAGES_GUIDE + PAGES_EXPLOITS + PAGES_REFERENCE
 
@@ -61,9 +61,15 @@ def build_robots_txt() -> str:
     )
 
 
-def validate_site(written_pages: dict[str, str], sitemap_xml: str) -> list[str]:
+def validate_site(
+    written_pages: dict[str, str],
+    sitemap_xml: str,
+    extra_pages: dict[str, str] | None = None,
+) -> list[str]:
     """Verify pages, internal links/anchors, SEO meta tags, JSON-LD, sitemap, and assets."""
     errors: list[str] = []
+    extra_pages = extra_pages or {}
+    all_checked = {**written_pages, **extra_pages}
 
     expected_slugs = {item.slug for group in NAV_GROUPS for item in group.items}
     missing = expected_slugs - set(written_pages.keys())
@@ -71,10 +77,11 @@ def validate_site(written_pages: dict[str, str], sitemap_xml: str) -> list[str]:
         errors.append(f"Missing expected page from NAV_GROUPS: {m}")
 
     page_ids: dict[str, set[str]] = {
-        slug: set(_ID_RE.findall(content)) for slug, content in written_pages.items()
+        slug: set(_ID_RE.findall(content)) for slug, content in all_checked.items()
     }
 
-    for slug, content in written_pages.items():
+    for slug, content in all_checked.items():
+        is_extra = slug in extra_pages
         # Internal link & anchor checks
         for href in _HREF_RE.findall(content):
             if href.startswith(("http://", "https://", "mailto:", "tel:", "javascript:")):
@@ -94,20 +101,22 @@ def validate_site(written_pages: dict[str, str], sitemap_xml: str) -> list[str]:
                 target_file, target_id = href, ""
 
             if target_file.endswith(".html"):
-                if target_file not in written_pages:
+                if target_file not in all_checked:
                     errors.append(f"[{slug}] Broken page link: {href}")
                 elif target_id and target_id not in page_ids[target_file]:
                     errors.append(f"[{slug}] Broken anchor in target page: {href}")
 
         # Required SEO meta checks
-        for label, needle in [
+        required_meta = [
             ("title", "<title>"),
             ("meta description", '<meta name="description"'),
-            ("canonical link", '<link rel="canonical"'),
             ("og:title", 'property="og:title"'),
             ("og:image", 'property="og:image"'),
             ("twitter:card", 'name="twitter:card"'),
-        ]:
+        ]
+        if not is_extra:
+            required_meta.append(("canonical link", '<link rel="canonical"'))
+        for label, needle in required_meta:
             if needle not in content:
                 errors.append(f"[{slug}] Missing SEO element: {label}")
 
@@ -136,6 +145,7 @@ def validate_site(written_pages: dict[str, str], sitemap_xml: str) -> list[str]:
 
     # Required SEO files
     for rel in [
+        "404.html",
         "robots.txt",
         "ads.txt",
         "site.webmanifest",
@@ -166,11 +176,30 @@ def main() -> int:
             seo_title=page.get("seo_title"),
             keywords=page.get("keywords"),
             schema_type=page.get("schema_type", "TechArticle"),
+            show_updated=page.get("show_updated", False),
         )
         out_path = ROOT / page["slug"]
         out_path.write_text(doc_html, encoding="utf-8")
         written_pages[page["slug"]] = doc_html
         search_index.extend(entries)
+
+    # Render standalone 404.html (excluded from sitemap.xml & search-index.js)
+    extra_pages: dict[str, str] = {}
+    html_404, _ = render_page(
+        slug=PAGE_404["slug"],
+        title=PAGE_404["title"],
+        description=PAGE_404["description"],
+        body_html=PAGE_404["body"],
+        section_label=PAGE_404["section_label"],
+        is_home=PAGE_404["is_home"],
+        seo_title=PAGE_404.get("seo_title"),
+        keywords=PAGE_404.get("keywords"),
+        schema_type=PAGE_404.get("schema_type", "TechArticle"),
+        robots_meta=PAGE_404.get("robots_meta", "noindex, follow"),
+        include_canonical=False,
+    )
+    (ROOT / PAGE_404["slug"]).write_text(html_404, encoding="utf-8")
+    extra_pages[PAGE_404["slug"]] = html_404
 
     # Emit JS search index so search works on file:// without CORS errors
     index_js = (
@@ -185,7 +214,7 @@ def main() -> int:
     (ROOT / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
     (ROOT / "robots.txt").write_text(build_robots_txt(), encoding="utf-8")
 
-    errors = validate_site(written_pages, sitemap_xml)
+    errors = validate_site(written_pages, sitemap_xml, extra_pages=extra_pages)
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} error(s)):", file=sys.stderr)
         for err in errors:
@@ -193,7 +222,7 @@ def main() -> int:
         return 1
 
     print(
-        f"Build succeeded: {len(written_pages)} HTML pages, "
+        f"Build succeeded: {len(written_pages)} indexed HTML pages + {len(extra_pages)} extra (404.html), "
         f"{len(search_index)} search entries, sitemap.xml, robots.txt, "
         f"valid JSON-LD, 0 broken links."
     )

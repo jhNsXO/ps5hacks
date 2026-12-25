@@ -1399,6 +1399,12 @@ table code {
   }
 }
 
+.doc-meta {
+  margin: -10px 0 18px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
 @media (max-width: 959px) {
   .sidebar-toggle {
     display: inline-flex;

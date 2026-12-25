@@ -670,6 +670,9 @@ def render_page(
     seo_title: str | None = None,
     keywords: list[str] | None = None,
     schema_type: str = "TechArticle",
+    robots_meta: str = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    show_updated: bool = False,
+    include_canonical: bool = True,
 ) -> tuple[str, list[dict[str, str]]]:
     """Render a complete standalone HTML page and return (html_string, search_entries)."""
     processed_body, toc = process_headings(body_html)
@@ -686,6 +689,16 @@ def render_page(
     keywords_str = ", ".join(page_keywords)
     canonical = canonical_url_for(slug)
     og_type = "website" if is_home else "article"
+    canonical_tag = (
+        f'  <link rel="canonical" href="{html.escape(canonical)}">\n'
+        if include_canonical
+        else ""
+    )
+    modified_tag = (
+        f'  <meta property="article:modified_time" content="{LASTMOD}">\n'
+        if not is_home
+        else ""
+    )
     json_ld = _build_json_ld(
         slug=slug,
         page_title=title,
@@ -719,7 +732,12 @@ def render_page(
                 f'<span aria-current="page">{html.escape(title)}</span>'
                 f"</nav>"
             )
-        heading_block = f"{crumb_html}<h1>{html.escape(title)}</h1>"
+        updated_html = (
+            '<p class="doc-meta">Last updated December 25, 2026 · PS5, PS5 Slim &amp; PS5 Pro (1.00 – 14.42)</p>'
+            if show_updated
+            else ""
+        )
+        heading_block = f"{crumb_html}<h1>{html.escape(title)}</h1>{updated_html}"
 
     doc_html = f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -729,14 +747,13 @@ def render_page(
   <title>{html.escape(full_title)}</title>
   <meta name="description" content="{html.escape(description)}">
   <meta name="keywords" content="{html.escape(keywords_str)}">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="robots" content="{html.escape(robots_meta)}">
   <meta name="theme-color" content="#0066cc">
   <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="{html.escape(canonical)}">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+{canonical_tag}  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="{og_type}">
-  <meta property="og:site_name" content="{html.escape(SITE_NAME)}">
+{modified_tag}  <meta property="og:site_name" content="{html.escape(SITE_NAME)}">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{html.escape(full_title)}">
   <meta property="og:description" content="{html.escape(description)}">

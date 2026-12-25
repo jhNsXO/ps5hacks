@@ -223,12 +223,26 @@
   }
 
   if (searchTrigger) searchTrigger.addEventListener("click", openSearch);
+  document.querySelectorAll("[data-open-search]").forEach(function (el) {
+    el.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      openSearch();
+    });
+  });
   if (searchClose) searchClose.addEventListener("click", closeSearch);
   if (searchModal) {
     searchModal.addEventListener("click", function (ev) {
       if (ev.target === searchModal) closeSearch();
     });
   }
+  try {
+    var urlParams = new URLSearchParams(window.location.search);
+    var initialQuery = urlParams.get("q");
+    if (initialQuery && initialQuery.trim()) {
+      if (searchInput) searchInput.value = initialQuery.trim();
+      openSearch();
+    }
+  } catch (e) {}
   if (searchInput) {
     searchInput.addEventListener("input", function () {
       renderSearch(searchInput.value);

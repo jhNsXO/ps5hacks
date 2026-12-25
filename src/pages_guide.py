@@ -35,6 +35,15 @@ def _page_index() -> dict:
   </div>
 </div>
 
+<h2>Current PS5 Jailbreak Status (December 2026)</h2>
+<p>Public browser-based jailbreaks support <strong>PS5</strong>, <strong>PS5 Slim</strong>, and <strong>PS5 Pro</strong> (Disc &amp; Digital Edition) on firmware <strong>1.00 through 14.42</strong> — including popular versions <code>4.03</code>, <code>4.51</code>, <code>5.50</code>, <code>7.61</code>, <code>10.01</code>, <code>12.70</code>, <code>13.60</code>, <code>14.00</code>, <code>14.10</code>, <code>14.20</code>, <code>14.22</code>, <code>14.23</code>, <code>14.40</code>, and <code>14.42</code>. Firmware above <code>14.42</code> has no public jailbreak yet.</p>
+<ul>
+  <li><strong>1.00 – 5.50</strong> (e.g. <code>4.03</code>, <code>4.51</code>, <code>5.50</code>): <a href="webkit-umtx.html">PS5 1.00–5.50 WebKit + UMTX2 guide</a></li>
+  <li><strong>6.00 – 13.60</strong> (e.g. <code>7.61</code>, <code>10.01</code>, <code>12.70</code>, <code>13.60</code>): <a href="webkit-relapse.html">PS5 6.00–13.60 WebKit + ReLapse guide</a></li>
+  <li><strong>14.00 – 14.42</strong> (<code>14.00</code>, <code>14.10</code>, <code>14.20</code>, <code>14.22</code>, <code>14.23</code>, <code>14.40</code>, <code>14.42</code>): <a href="webkit-elnino.html">PS5 14.00–14.42 ElNino jailbreak guide</a></li>
+</ul>
+<p><strong>PS5 CFW vs. HEN:</strong> There is no permanent PS5 Custom Firmware (CFW) that survives a cold boot. Instead, this guide installs a volatile, memory-resident <strong>HEN (Homebrew Enabler)</strong> stack powered by <strong>kstuff-ng</strong>, <strong>nanoDNS</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong> — kept active across sessions using Rest Mode.</p>
+
 <h2>What is PS5 Homebrew / Jailbreaking?</h2>
 <p>Unlike consoles with permanent Custom Firmware (CFW), the PlayStation 5 currently uses a <strong>semi-tethered (volatile) jailbreak</strong>. In the PS5 scene, a <strong>HEN (Homebrew Enabler)</strong> setup unlocks unsigned <strong>PS5 homebrew</strong>, kernel patches, and <strong>FPKG</strong> support in system memory. The go-to entry point across firmware <strong>1.00 – 14.42</strong> is the <strong>WebKit / User's Guide browser</strong> — using <strong>UMTX2</strong> on 1.00–5.50, <strong>ReLapse</strong> on 6.00–13.60 (via <code>itsPLK/ps5-webkit-autoloader</code>), and <strong>ElNino</strong> on 14.00–14.42 (via <code>BreadJS/elnino</code> + Offline ElNino Autoloader <code>ELNA00001</code>). Y2JB and Lua remain available as optional alternatives.</p>
 <p>Once set up, your offline home screen Autoloader app automatically boots <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>) to run your modular stack — <strong>nanoDNS</strong>, <strong>kstuff-ng</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong>.</p>
@@ -78,9 +87,9 @@ def _page_index() -> dict:
     return {
         "slug": "index.html",
         "title": "Home",
-        "seo_title": "PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew & FPKG Guide",
-        "description": "Complete PlayStation 5 jailbreak, HEN (Homebrew Enabler), homebrew, and FPKG guide for firmware 1.00–14.42 using WebKit Autoloaders, kstuff-ng, nanoDNS, ShadowMount+, and BFpilot.",
-        "keywords": ["PS5 jailbreak", "PS5 hacks guide", "PlayStation 5 jailbreak", "PS5 HEN", "PS5 homebrew", "PS5 homebrew enabler", "PS5 FPKG", "kstuff-ng", "nanoDNS", "ShadowMount+", "BFpilot", "PS5 Payload Manager", "UMTX2", "ReLapse", "ElNino"],
+        "seo_title": "PS5 Hacks Guide (2026) — PlayStation 5 Jailbreak, HEN, CFW, Homebrew & FPKG Guide",
+        "description": "Complete PlayStation 5 jailbreak, HEN (Homebrew Enabler), homebrew, and FPKG guide for PS5, PS5 Slim & PS5 Pro (1.00–14.42) using WebKit Autoloaders, kstuff-ng, nanoDNS, ShadowMount+, and BFpilot.",
+        "keywords": ["PS5 jailbreak", "PS5 hacks guide", "PlayStation 5 jailbreak", "PS5 HEN", "PS5 CFW", "PS5 Slim jailbreak", "PS5 Pro jailbreak", "PS5 homebrew", "PS5 homebrew enabler", "PS5 FPKG", "kstuff-ng", "nanoDNS", "ShadowMount+", "BFpilot", "PS5 Payload Manager", "UMTX2", "ReLapse", "ElNino"],
         "schema_type": "TechArticle",
         "priority": 1.0,
         "section_label": None,
@@ -146,7 +155,7 @@ def _page_key_information() -> dict:
 
 def _page_get_started() -> dict:
     body = f"""
-<p>This page helps you identify your exact PS5 system software version and directs you to the right exploit guide. All methods work on both Disc and Digital Edition consoles.</p>
+<p>This page helps you identify your exact PS5 system software version and directs you to the right exploit guide. All methods work on <strong>PS5</strong>, <strong>PS5 Slim</strong>, and <strong>PS5 Pro</strong> (both Disc and Digital Edition consoles).</p>
 
 {callout("warning", "Keep Your Console Offline During Checks", '''
 <p>You do <strong>not</strong> need an internet connection to check your firmware version. Disconnect Wi-Fi or unplug Ethernet first if you have not blocked updates yet.</p>
@@ -205,28 +214,28 @@ def _page_get_started() -> dict:
     </thead>
     <tbody>
       <tr>
-        <td><strong>1.00 – 5.50</strong></td>
+        <td><strong>1.00 – 5.50</strong><br><small>e.g. 4.03, 4.51, 5.50</small></td>
         <td><span class="status-badge green">Fully Exploitable</span></td>
         <td>WebKit / User's Guide (<code>ps5-webkit-autoloader</code>)</td>
         <td>UMTX2</td>
         <td><a href="webkit-umtx.html">WebKit + UMTX</a></td>
       </tr>
       <tr>
-        <td><strong>6.00 – 13.60</strong></td>
+        <td><strong>6.00 – 13.60</strong><br><small>e.g. 7.61, 10.01, 12.70, 13.60</small></td>
         <td><span class="status-badge green">Fully Exploitable</span></td>
         <td>WebKit / User's Guide (<code>ps5-webkit-autoloader</code>)</td>
         <td>ReLapse</td>
         <td><a href="webkit-relapse.html">WebKit + ReLapse</a><br><small>Alt: <a href="y2jb.html">Y2JB</a> · <a href="lua-exploit.html">Lua</a></small></td>
       </tr>
       <tr>
-        <td><strong>14.00 – 14.42</strong></td>
+        <td><strong>14.00 – 14.42</strong><br><small>14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42</small></td>
         <td><span class="status-badge blue">Exploitable (New)</span></td>
         <td>WebKit / User's Guide (<code>BreadJS/elnino</code> + <code>ELNA00001</code>)</td>
         <td>ElNino</td>
         <td><a href="webkit-elnino.html">WebKit + ElNino</a></td>
       </tr>
       <tr>
-        <td><strong>Above 14.42</strong></td>
+        <td><strong>Above 14.42</strong><br><small>e.g. 14.50+</small></td>
         <td><span class="status-badge red">Not Exploitable</span></td>
         <td>None (patched)</td>
         <td>None</td>
@@ -235,6 +244,10 @@ def _page_get_started() -> dict:
     </tbody>
   </table>
 </div>
+
+{callout("info", "PS5 CFW vs. HEN (Homebrew Enabler)", '''
+<p>Looking for permanent <strong>PS5 CFW</strong>? None exists today — all PS5, PS5 Slim, and PS5 Pro exploits are volatile <strong>HEN (Homebrew Enabler)</strong> setups running in RAM via <strong>kstuff-ng</strong>. Use Rest Mode to keep your stack active without re-running the exploit after every session.</p>
+''')}
 
 {callout("info", "Unified Autoloader + Payload Manager Workflow", '''
 <p>Every supported exploit path in this guide launches <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>) automatically via <code>autoload.txt</code>. Once installed, you manage <strong>nanoDNS</strong>, <strong>kstuff-ng</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong> from a single browser dashboard on port <code>8084</code>.</p>
@@ -252,6 +265,7 @@ def _page_get_started() -> dict:
         "priority": 0.95,
         "section_label": "Guide",
         "is_home": False,
+        "show_updated": True,
         "body": body,
     }
 
