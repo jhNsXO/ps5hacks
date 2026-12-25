@@ -670,4 +670,13 @@
       if (prevTitle) prevTitle.textContent = chosenPrev.title;
     }
   }
+
+  // 9. Light anti-spam email hydration
+  document.querySelectorAll(".obf-mail[data-u][data-d]").forEach(function (el) {
+    var addr = el.getAttribute("data-u") + "@" + el.getAttribute("data-d");
+    el.setAttribute("href", "mailto:" + addr);
+    if (el.getAttribute("data-keep-label") !== "true") {
+      el.textContent = addr;
+    }
+  });
 })();

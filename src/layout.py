@@ -168,6 +168,23 @@ def continue_box(href: str, label: str, note: str = "") -> str:
     )
 
 
+def obf_email(
+    user: str = "info", domain: str = "ps5hacks.com", label: str | None = None
+) -> str:
+    u = html.escape(user, quote=True)
+    d = html.escape(domain, quote=True)
+    if label is not None:
+        return (
+            f'<a class="obf-mail" href="#" data-u="{u}" data-d="{d}" '
+            f'data-keep-label="true" rel="nofollow">{html.escape(label)}</a>'
+        )
+    d_dots = html.escape(domain.replace(".", " [dot] "))
+    return (
+        f'<a class="obf-mail" href="#" data-u="{u}" data-d="{d}" '
+        f'rel="nofollow">{html.escape(user)} [at] {d_dots}</a>'
+    )
+
+
 def ps_btn(label: str) -> str:
     cls_map = {
         "×": "cross",
@@ -796,7 +813,7 @@ def render_page(
         {_render_prev_next(slug)}
         <footer class="doc-footer">
           <span>Independent educational PS5 homebrew documentation · No piracy or copyrighted files hosted</span>
-          <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="credits.html">Credits</a></span>
+          <span>{obf_email()} · <a href="privacy-policy.html">Privacy Policy</a> · <a href="credits.html">Credits</a></span>
         </footer>
       </main>
       {_render_toc(toc)}

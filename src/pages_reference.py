@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.layout import NAV_GROUPS, callout, code_block, faq_item, ps_btn
+from src.layout import NAV_GROUPS, callout, code_block, faq_item, obf_email, ps_btn
 
 
 def _page_payload_manager() -> dict:
@@ -528,6 +528,9 @@ def _page_credits() -> dict:
   <li><strong>TheFlow0, SpecterDev, ChendoChap, Znullptr, abc &amp; scene researchers</strong> — Core WebKit, UMTX, Lapse/ReLapse, and Lua research</li>
 </ul>
 
+<h2>Contact &amp; Feedback</h2>
+<p>Have questions, suggestions, or corrections? Email {obf_email()} <em>(no piracy or game requests)</em>.</p>
+
 {callout("info", "Disclaimer", '''
 <p>PS5 Hacks Guide is an independent educational/reference documentation project. It is not affiliated with Sony Interactive Entertainment or PlayStation. Always obtain software legally and never use modding tools to cheat in online multiplayer games.</p>
 ''')}
@@ -574,6 +577,9 @@ def _page_privacy_policy() -> dict:
 
 <h2>Anti-Piracy &amp; Non-Affiliation Notice</h2>
 <p>PS5 Hacks Guide is an independent educational reference project and is not affiliated with Sony Interactive Entertainment or PlayStation. We strictly oppose piracy and do not host, distribute, or link to pirated games, ROMs, or copyrighted system software files.</p>
+
+<h2>Contact</h2>
+<p>For privacy questions, corrections, or general feedback about this website, email {obf_email()}.</p>
 """
     return {
         "slug": "privacy-policy.html",
