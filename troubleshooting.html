@@ -169,7 +169,7 @@
 <h2 id="nanodns-kstuff-ng-issues">nanoDNS &amp; kstuff-ng Issues<a class="header-anchor" href="#nanodns-kstuff-ng-issues" aria-label="Permalink to nanoDNS &amp; kstuff-ng Issues">#</a></h2>
 <h3 id="payloads-fail-midway-through-payload-managers-autoload-list">Payloads fail midway through Payload Manager's Autoload list<a class="header-anchor" href="#payloads-fail-midway-through-payload-managers-autoload-list" aria-label="Permalink to Payloads fail midway through Payload Manager&#x27;s Autoload list">#</a></h3>
 <ul>
-  <li>Add a <strong>1–2 second delay</strong> after <code>nanoDNS</code> and a <strong>2–3 second delay</strong> after <code>kstuff-ng</code> using <strong>Add Delay</strong> in the Autoload tab.</li>
+  <li>Add a <strong>1–2 second delay</strong> after <code>nanoDNS</code> and a <strong>2–3 second delay</strong> after <code>ShadowMount+</code> (before <code>kstuff-ng</code>) using <strong>Add Delay</strong> in the Autoload tab.</li>
   <li>If <code>elfldr</code> is in your autoload list, move it to the <strong>very end</strong> (or put a delay immediately after it) because it replaces the active listener socket on the fly.</li>
 </ul>
 
@@ -193,7 +193,7 @@
 <h2 id="shadowmount-issues">ShadowMount+ Issues<a class="header-anchor" href="#shadowmount-issues" aria-label="Permalink to ShadowMount+ Issues">#</a></h2>
 <h3 id="game-backups-or-fpkgs-do-not-appear-fail-to-mount">Game backups or FPKGs do not appear / fail to mount<a class="header-anchor" href="#game-backups-or-fpkgs-do-not-appear-fail-to-mount" aria-label="Permalink to Game backups or FPKGs do not appear / fail to mount">#</a></h3>
 <ul>
-  <li>Verify <strong>kstuff-ng</strong> loaded <em>before</em> <strong>ShadowMount+</strong> (with a 2–3s delay) in Payload Manager's Autoload tab.</li>
+  <li>Verify <strong>ShadowMount+</strong> loaded <em>before</em> <strong>kstuff-ng</strong> (with a 2–3s delay) in Payload Manager's Autoload tab.</li>
   <li>Keep folders <strong>one level deep</strong> (e.g. <code>/data/homebrew/PPSA12345/</code> or <code>/mnt/usb0/homebrew/PPSA12345/</code>) with <code>eboot.bin</code> inside — do not nest an extra parent folder.</li>
   <li>If using custom <code>scanpath=</code> lines in <code>config.ini</code>, confirm your external drive matches the port number (<code>/mnt/usb0</code> vs <code>/mnt/usb1</code>).</li>
   <li>Confirm external USB drives are formatted <strong>exFAT</strong> (not NTFS) with an <strong>MBR</strong> partition scheme.</li>

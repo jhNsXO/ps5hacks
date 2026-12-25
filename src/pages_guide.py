@@ -70,7 +70,7 @@ def _page_index() -> dict:
 ''')}
 
 {callout("info", "No Piracy Policy", '''
-<p>PS5 Hacks Guide is strictly for educational homebrew development, hardware preservation, and personal backups of software you legally own. We do <strong>not</strong> host, distribute, or link to pirated games, ROMs, copyrighted firmware files, or license bypasses.</p>
+<p>This guide is strictly for educational homebrew development, hardware preservation, and personal backups of software you legally own. We do <strong>not</strong> host, distribute, or link to pirated games, ROMs, copyrighted firmware files, or license bypasses.</p>
 ''')}
 
 {continue_box("key-information.html", "Key Information")}
@@ -99,7 +99,7 @@ def _page_key_information() -> dict:
   <li><strong>Userland Entry Point:</strong> Gains initial code execution inside the built-in <strong>WebKit / User's Guide browser</strong> via <strong>PSFree / UMTX2</strong> (1.00–5.50), <strong>ReLapse</strong> (6.00–13.60), or <strong>ElNino</strong> (14.00–14.42). (Optional alternatives: Y2JB YouTube app or Lua game saves.)</li>
   <li><strong>Kernel Exploit:</strong> Escalates privileges from userland to ring-0 kernel access using <strong>UMTX2</strong> (1.00–5.50), <strong>ReLapse</strong> (6.00–13.60), <strong>ElNino</strong> (14.00–14.42), or <strong>Lapse</strong> (on Y2JB/Lua alternatives).</li>
   <li><strong>Autoloader &amp; PS5 Payload Manager:</strong> The autoloader reads <code>/data/ps5_autoloader/autoload.txt</code> (or falls back automatically if missing) and boots <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>, port <code>8084</code>), eliminating manual <code>.elf</code> transfers from a PC.</li>
-  <li><strong>Modular Homebrew Stack:</strong> Payload Manager launches your configured payloads in order with short delays to avoid race conditions: <strong>nanoDNS</strong> (binding <code>127.0.0.1:53</code>), <strong>kstuff-ng</strong> (FPKG/FSELF/NPDRM patches + Rest Mode support), <strong>ShadowMount+</strong> (background game/backup auto-mounter), and <strong>BFpilot</strong> (browser-based file &amp; SMB manager on port <code>5905</code>).</li>
+  <li><strong>Modular Homebrew Stack:</strong> Payload Manager launches your configured payloads in order with short delays to avoid race conditions: <strong>nanoDNS</strong> (binding <code>127.0.0.1:53</code>), <strong>ShadowMount+</strong> (background game/backup auto-mounter), <strong>kstuff-ng</strong> (FPKG/FSELF/NPDRM patches + Rest Mode support), and <strong>BFpilot</strong> (browser-based file &amp; SMB manager on port <code>5905</code>).</li>
 </ol>
 
 <h2>Semi-Tethered Memory vs. Rest Mode</h2>
@@ -120,7 +120,7 @@ def _page_key_information() -> dict:
 <ul>
   <li><strong>Never update casually:</strong> Check scene news before accepting any system software or game-disc update prompt.</li>
   <li><strong>Block Sony's servers first:</strong> Use Nomadic DNS (<code>62.210.38.117</code>) for initial WebKit/setup, or switch to loopback <code>127.0.0.1</code> paired with <strong>nanoDNS</strong> inside Payload Manager once jailbroken.</li>
-  <li><strong>Keep <code>autoload.txt</code> minimal &amp; respect payload order:</strong> Keep only <code>pldmgr.elf</code> in <code>/data/ps5_autoloader/autoload.txt</code>, and let Payload Manager run <strong>nanoDNS</strong> → <strong>kstuff-ng</strong> → <strong>ShadowMount+</strong> with 1–3 second delays so kernel patches stabilize before storage mounts begin.</li>
+  <li><strong>Keep <code>autoload.txt</code> minimal &amp; respect payload order:</strong> Keep only <code>pldmgr.elf</code> in <code>/data/ps5_autoloader/autoload.txt</code>, and let Payload Manager run <strong>nanoDNS</strong> → <strong>ShadowMount+</strong> → <strong>kstuff-ng</strong> with 1–3 second delays.</li>
   <li><strong>Back up important saves:</strong> Keep copies of critical game saves before restoring any system backup or experimenting with homebrew.</li>
 </ul>
 

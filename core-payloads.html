@@ -190,9 +190,9 @@ psndl.net=0.0.0.0
 <div class="code-wrap"><div class="code-header"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Recommended PS5 Payload Manager Autoload Sequence
 1. nanoDNS        # Starts local 127.0.0.1:53 update blocker first
    [Delay: 1-2s]  # Let DNS socket bind cleanly
-2. kstuff-ng      # Applies FPKG, FSELF, NPDRM &amp; Rest Mode kernel patches
-   [Delay: 2-3s]  # Wait for kernel patches to stabilize
-3. ShadowMount+   # Auto-scans &amp; mounts /data/homebrew and /mnt/usb*
+2. ShadowMount+   # Starts background backup &amp; FPKG auto-mounter
+   [Delay: 2-3s]  # Wait before applying kernel patches
+3. kstuff-ng      # Applies FPKG, FSELF, NPDRM &amp; Rest Mode kernel patches
 4. BFpilot        # Optional at boot (or launch on demand from Favorites)</code></pre></div>
 
 <div class="callout warning"><div class="callout-title"><span aria-hidden="true">!</span> Critical Rule If Using elfldr</div>

@@ -77,9 +77,9 @@ def _page_payload_manager() -> dict:
 <ol>
   <li><strong>nanoDNS</strong> — binds <code>127.0.0.1:53</code> for local overrides &amp; update blocking first.</li>
   <li><em>[Delay: 1–2s]</em></li>
-  <li><strong>kstuff-ng</strong> — applies FPKG, FSELF, NPDRM, and Rest Mode kernel patches.</li>
-  <li><em>[Delay: 2–3s]</em></li>
   <li><strong>ShadowMount+</strong> — begins scanning <code>/data/homebrew</code> and <code>/mnt/usb*</code> and auto-mounting backups.</li>
+  <li><em>[Delay: 2–3s]</em></li>
+  <li><strong>kstuff-ng</strong> — applies FPKG, FSELF, NPDRM, and Rest Mode kernel patches.</li>
   <li><strong>BFpilot</strong> — optional on startup (port <code>5905</code>, tile <code>BFPL00001</code>) or launch on demand from Favorites.</li>
 </ol>
 
@@ -216,7 +216,7 @@ def _page_faq() -> dict:
         ),
         faq_item(
             "Does this guide support piracy or provide copyrighted games?",
-            "<p><strong>No.</strong> PS5 Hacks Guide is strictly for educational homebrew development, hardware preservation, and legitimate backups of software you personally own. We do not host, distribute, or link to pirated games, ROMs, or copyrighted Sony firmware files.</p>",
+            "<p><strong>No.</strong> This guide is strictly for educational homebrew development, hardware preservation, and legitimate backups of software you personally own. We do not host, distribute, or link to pirated games, ROMs, or copyrighted Sony firmware files.</p>",
         ),
         faq_item(
             "How do I uninstall everything and go back to stock?",
@@ -329,7 +329,7 @@ def _page_troubleshooting() -> dict:
 <h2>nanoDNS &amp; kstuff-ng Issues</h2>
 <h3>Payloads fail midway through Payload Manager's Autoload list</h3>
 <ul>
-  <li>Add a <strong>1–2 second delay</strong> after <code>nanoDNS</code> and a <strong>2–3 second delay</strong> after <code>kstuff-ng</code> using <strong>Add Delay</strong> in the Autoload tab.</li>
+  <li>Add a <strong>1–2 second delay</strong> after <code>nanoDNS</code> and a <strong>2–3 second delay</strong> after <code>ShadowMount+</code> (before <code>kstuff-ng</code>) using <strong>Add Delay</strong> in the Autoload tab.</li>
   <li>If <code>elfldr</code> is in your autoload list, move it to the <strong>very end</strong> (or put a delay immediately after it) because it replaces the active listener socket on the fly.</li>
 </ul>
 
@@ -353,7 +353,7 @@ def _page_troubleshooting() -> dict:
 <h2>ShadowMount+ Issues</h2>
 <h3>Game backups or FPKGs do not appear / fail to mount</h3>
 <ul>
-  <li>Verify <strong>kstuff-ng</strong> loaded <em>before</em> <strong>ShadowMount+</strong> (with a 2–3s delay) in Payload Manager's Autoload tab.</li>
+  <li>Verify <strong>ShadowMount+</strong> loaded <em>before</em> <strong>kstuff-ng</strong> (with a 2–3s delay) in Payload Manager's Autoload tab.</li>
   <li>Keep folders <strong>one level deep</strong> (e.g. <code>/data/homebrew/PPSA12345/</code> or <code>/mnt/usb0/homebrew/PPSA12345/</code>) with <code>eboot.bin</code> inside — do not nest an extra parent folder.</li>
   <li>If using custom <code>scanpath=</code> lines in <code>config.ini</code>, confirm your external drive matches the port number (<code>/mnt/usb0</code> vs <code>/mnt/usb1</code>).</li>
   <li>Confirm external USB drives are formatted <strong>exFAT</strong> (not NTFS) with an <strong>MBR</strong> partition scheme.</li>
@@ -390,7 +390,7 @@ def _page_troubleshooting() -> dict:
 def _page_glossary() -> dict:
     terms = [
         ("Autoloader", "Automated PS5 exploit package (go-to: ps5-webkit-autoloader & Offline ElNino Autoloader ELNA00001; optional alternatives: ps5-y2jb-autoloader, ps5-lua-autoloader) that executes a kernel exploit and launches PS5 Payload Manager or autoload.txt without manual .elf transfers."),
-        ("autoload.txt", "Configuration file read by Autoloaders and managed by PS5 Payload Manager to launch payloads automatically in a defined order (e.g. nanoDNS → kstuff-ng → ShadowMount+)."),
+        ("autoload.txt", "Configuration file read by Autoloaders and managed by PS5 Payload Manager to launch payloads automatically in a defined order (e.g. nanoDNS → ShadowMount+ → kstuff-ng)."),
         ("BFpilot", "Lightweight, browser-based PS5 file manager (ItsBlurf/BFpilot, port 5905, tile BFPL00001) supporting copy/move/upload/download with speed & ETA, ZIP/AES-ZIP/RAR/7z extraction, and SMB2/3 shares."),
         ("CFW", "Custom Firmware. Permanent, boot-time system software modification (not currently available on PS5, which uses volatile memory-resident payloads instead)."),
         ("download0.dat", "Payload trigger file placed inside the YouTube app directory (/user/download/PPSA0165*/) to run Y2JB Autoloader on PS5."),

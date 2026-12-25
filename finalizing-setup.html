@@ -104,8 +104,8 @@ scanpath=/mnt/usb1/homebrew</code></pre></div>
 <ol>
   <li>Open <strong>PS5 Payload Manager</strong> from your PS5 <strong>Media</strong> tab.</li>
   <li>Install/update <strong>ShadowMount+</strong> directly from the built-in <strong>Repositories</strong> tab (<code>drakmor/ShadowMountPlus</code>).</li>
-  <li>Launch <strong>ShadowMount+</strong> once to confirm it initializes cleanly after <strong>kstuff-ng</strong>, and check its integrated Web UI to verify detected mounts and debug logs.</li>
-  <li>In the <strong>Autoload</strong> tab, place <strong>ShadowMount+</strong> <em>after</em> <strong>kstuff-ng</strong> with a <strong>2–3 second delay</strong> so signature patches are active before scanning starts.</li>
+  <li>Launch <strong>ShadowMount+</strong> once to confirm it initializes cleanly, and check its integrated Web UI to verify detected mounts and debug logs.</li>
+  <li>In the <strong>Autoload</strong> tab, place <strong>ShadowMount+</strong> <em>before</em> <strong>kstuff-ng</strong> with a <strong>2–3 second delay</strong> before <code>kstuff-ng</code> starts.</li>
 </ol>
 
 <div class="callout info"><div class="callout-title"><span aria-hidden="true">i</span> Preparing Game Containers &amp; Legal Backups Only</div>
@@ -142,9 +142,9 @@ http://192.168.1.50:5905/</code></pre></div>
   <div class="code-header"><span>autoload order</span><button type="button" class="copy-btn">Copy</button></div>
   <pre><code>1. nanoDNS         # On-console 127.0.0.1:53 DNS proxy &amp; update blocker
    [Delay: 1-2s]
-2. kstuff-ng       # FPKG, FSELF, NPDRM &amp; Rest Mode kernel patches
+2. ShadowMount+    # Background backup &amp; FPKG auto-mounter
    [Delay: 2-3s]
-3. ShadowMount+    # Background backup &amp; FPKG auto-mounter
+3. kstuff-ng       # FPKG, FSELF, NPDRM &amp; Rest Mode kernel patches
 4. BFpilot         # Optional on boot (Web UI port 5905 / tile BFPL00001)</code></pre>
 </div>
 
