@@ -137,6 +137,7 @@ def validate_site(written_pages: dict[str, str], sitemap_xml: str) -> list[str]:
     # Required SEO files
     for rel in [
         "robots.txt",
+        "ads.txt",
         "site.webmanifest",
         "assets/favicon.svg",
         "assets/og-card.png",

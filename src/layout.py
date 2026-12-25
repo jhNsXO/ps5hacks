@@ -751,6 +751,8 @@ def render_page(
   <meta name="twitter:image" content="{html.escape(OG_IMAGE_URL)}">
   <meta name="twitter:image:alt" content="{html.escape(OG_IMAGE_ALT)}">
   <link rel="stylesheet" href="assets/styles.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9391605765633010"
+     crossorigin="anonymous"></script>
   <script type="application/ld+json">{json_ld}</script>
   <script>
     (function () {{
@@ -776,8 +778,8 @@ def render_page(
         {processed_body}
         {_render_prev_next(slug)}
         <footer class="doc-footer">
-          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
-          <span>See <a href="credits.html">Credits</a></span>
+          <span>Independent educational PS5 homebrew documentation · No piracy or copyrighted files hosted</span>
+          <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="credits.html">Credits</a></span>
         </footer>
       </main>
       {_render_toc(toc)}

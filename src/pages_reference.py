@@ -215,6 +215,10 @@ def _page_faq() -> dict:
             "<p>Yes, on exploitable firmware (<strong>1.00 – 13.60</strong>). All paths in this guide (<strong>WebKit + UMTX2</strong>, <strong>Y2JB Autoloader</strong>, and <strong>Lua Autoloader</strong>) work across Launch, Slim, Pro, Disc, and Digital Edition consoles with no disc drive required.</p>",
         ),
         faq_item(
+            "Does this guide support piracy or provide copyrighted games?",
+            "<p><strong>No.</strong> PS5 Hacks Guide is strictly for educational homebrew development, hardware preservation, and legitimate backups of software you personally own. We do not host, distribute, or link to pirated games, ROMs, or copyrighted Sony firmware files.</p>",
+        ),
+        faq_item(
             "How do I uninstall everything and go back to stock?",
             "<p>Fully restart or power off your PS5 to clear RAM, remove any home screen launcher tiles (like BFpilot or Payload Manager), and optionally reset the console in System Settings if you plan to connect to PSN or update.</p>",
         ),
@@ -465,6 +469,7 @@ def _page_site_navigation() -> dict:
     body = (
         "<p>Complete directory of every page on PS5 Hacks Guide.</p>"
         + "".join(sections)
+        + '<h2>Legal &amp; Site Info</h2><ul><li><a href="privacy-policy.html">Privacy Policy</a></li></ul>'
     )
     return {
         "slug": "site-navigation.html",
@@ -523,6 +528,49 @@ def _page_credits() -> dict:
     }
 
 
+def _page_privacy_policy() -> dict:
+    body = f"""
+<p><em>Last updated: December 25, 2026</em></p>
+<p>PS5 Hacks Guide (<code>https://ps5hacks.com</code>) is a static documentation website. This Privacy Policy explains how minimal browser storage and third-party advertising (Google AdSense) interact with your visit.</p>
+
+<h2>Information We Collect</h2>
+<p>We do <strong>not</strong> offer user accounts, contact forms, newsletters, or server-side tracking databases, and we do not directly collect or store your personal information.</p>
+
+<h2>Browser Storage (Local Preferences)</h2>
+<p>Your browser stores two small, non-personal preference values locally on your device so the site works smoothly:</p>
+<ul>
+  <li><code>localStorage</code> (<code>ps5hacks-theme</code>) — remembers your Light or Dark mode selection.</li>
+  <li><code>sessionStorage</code> (<code>ps5hacks-selected-exploit</code>) — remembers your selected exploit path during the current tab session so bottom <em>Previous / Next</em> links stay aligned.</li>
+</ul>
+
+<h2>Google AdSense &amp; Third-Party Cookies</h2>
+<p>This website uses <strong>Google AdSense</strong> to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
+<ul>
+  <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.</li>
+  <li>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
+  <li>To learn more about how Google uses data from sites that use its services, visit <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</li>
+</ul>
+
+<h2>External Links</h2>
+<p>This guide links to open-source repositories (such as GitHub) and reference videos. Those third-party websites operate under their own privacy policies and terms.</p>
+
+<h2>Anti-Piracy &amp; Non-Affiliation Notice</h2>
+<p>PS5 Hacks Guide is an independent educational reference project and is not affiliated with Sony Interactive Entertainment or PlayStation. We strictly oppose piracy and do not host, distribute, or link to pirated games, ROMs, or copyrighted system software files.</p>
+"""
+    return {
+        "slug": "privacy-policy.html",
+        "title": "Privacy Policy",
+        "seo_title": "Privacy Policy — PS5 Hacks Guide",
+        "description": "Privacy Policy for PS5 Hacks Guide (ps5hacks.com), covering local browser preferences, Google AdSense cookies, external links, and anti-piracy notice.",
+        "keywords": ["PS5 Hacks Guide privacy policy", "ps5hacks.com privacy", "AdSense cookies disclosure"],
+        "schema_type": "TechArticle",
+        "priority": 0.4,
+        "section_label": "Extras & Reference",
+        "is_home": False,
+        "body": body,
+    }
+
+
 PAGES_REFERENCE = [
     _page_payload_manager(),
     _page_rest_mode(),
@@ -531,4 +579,5 @@ PAGES_REFERENCE = [
     _page_glossary(),
     _page_site_navigation(),
     _page_credits(),
+    _page_privacy_policy(),
 ]

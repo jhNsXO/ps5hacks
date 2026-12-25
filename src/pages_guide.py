@@ -49,6 +49,10 @@ def _page_index() -> dict:
   <li>Manage and auto-start your entire payload lineup from a browser via <strong>PS5 Payload Manager</strong> (port <code>8084</code>)</li>
 </ul>
 
+{callout("info", "About Homebrew Apps & Games", '''
+<p><strong>Homebrew</strong> includes free, community-made applications, open-source games, engine ports, and retro emulators built by independent developers. Most are published on GitHub or community homebrew repositories and can be run directly without a commercial license.</p>
+''')}
+
 <h2>What does this guide install?</h2>
 <p>This guide walks you through blocking official firmware updates, setting up the right <strong>Autoloader</strong> for your firmware and console model, configuring <strong>PS5 Payload Manager</strong> with an <code>autoload.txt</code> startup list, enabling <strong>nanoDNS</strong> and <strong>kstuff-ng</strong>, and deploying <strong>ShadowMount+</strong> and <strong>BFpilot</strong>.</p>
 
@@ -63,6 +67,10 @@ def _page_index() -> dict:
 
 {callout("warning", "Volatile (Non-Persistent) Exploit", '''
 <p>Every time you fully shut down or restart your PS5, the jailbreak clears from memory and the console boots back into stock firmware. Using <strong>Rest Mode</strong> with <strong>kstuff-ng</strong> keeps your loaded payloads active between gaming sessions.</p>
+''')}
+
+{callout("info", "No Piracy Policy", '''
+<p>PS5 Hacks Guide is strictly for educational homebrew development, hardware preservation, and personal backups of software you legally own. We do <strong>not</strong> host, distribute, or link to pirated games, ROMs, copyrighted firmware files, or license bypasses.</p>
 ''')}
 
 {continue_box("key-information.html", "Key Information")}

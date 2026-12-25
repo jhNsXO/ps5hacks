@@ -108,4 +108,10 @@
     <changefreq>weekly</changefreq>
     <priority>0.50</priority>
   </url>
+  <url>
+    <loc>https://ps5hacks.com/privacy-policy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.40</priority>
+  </url>
 </urlset>
