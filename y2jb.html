@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 Y2JB Autoloader Guide (4.03–13.60) — Alternative YouTube Exploit</title>
+  <meta name="description" content="Optional PS5 Y2JB Autoloader setup guide (4.03–13.60) covering YouTube backup restore, download0.dat placement, autoload.txt, and PS5 Payload Manager.">
+  <meta name="keywords" content="PS5 Y2JB, ps5-y2jb-autoloader, PS5 YouTube exploit, download0.dat, PS5 Lapse, PS5 ReLapse, PS5 jailbreak">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/y2jb.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PS5 Y2JB Autoloader Guide (4.03–13.60) — Alternative YouTube Exploit">
+  <meta property="og:description" content="Optional PS5 Y2JB Autoloader setup guide (4.03–13.60) covering YouTube backup restore, download0.dat placement, autoload.txt, and PS5 Payload Manager.">
+  <meta property="og:url" content="https://ps5hacks.com/y2jb.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PS5 Y2JB Autoloader Guide (4.03–13.60) — Alternative YouTube Exploit">
+  <meta name="twitter:description" content="Optional PS5 Y2JB Autoloader setup guide (4.03–13.60) covering YouTube backup restore, download0.dat placement, autoload.txt, and PS5 Payload Manager.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/y2jb.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Exploit Paths","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"Y2JB Autoloader","item":"https://ps5hacks.com/y2jb.html"}]},{"@type":"HowTo","@id":"https://ps5hacks.com/y2jb.html#howto","name":"PS5 Y2JB Autoloader Guide (4.03–13.60) — Alternative YouTube Exploit","description":"Optional PS5 Y2JB Autoloader setup guide (4.03–13.60) covering YouTube backup restore, download0.dat placement, autoload.txt, and PS5 Payload Manager.","image":"https://ps5hacks.com/assets/og-card.png","url":"https://ps5hacks.com/y2jb.html","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 Y2JB, ps5-y2jb-autoloader, PS5 YouTube exploit, download0.dat, PS5 Lapse, PS5 ReLapse, PS5 jailbreak","step":[{"@type":"HowToStep","position":1,"name":"Section I - Setting Up YouTube & download0.dat","url":"https://ps5hacks.com/y2jb.html#section-i-setting-up-youtube-download0dat"},{"@type":"HowToStep","position":2,"name":"Section II - Placing autoload.txt & pldmgr.elf","url":"https://ps5hacks.com/y2jb.html#section-ii-placing-autoloadtxt-pldmgrelf"},{"@type":"HowToStep","position":3,"name":"Section III - Launching Y2JB & PS5 Payload Manager","url":"https://ps5hacks.com/y2jb.html#section-iii-launching-y2jb-ps5-payload-manager"}]}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link" href="key-information.html"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="webkit-umtx.html"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link active" href="y2jb.html" aria-current="page"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="core-payloads.html"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link" href="finalizing-setup.html"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="payload-manager.html"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link" href="rest-mode-maintenance.html"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link" href="troubleshooting.html"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="y2jb.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Exploit Paths</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Y2JB Autoloader</span></nav><h1>Y2JB Autoloader</h1>
+        
+<p>The <strong>Y2JB Autoloader</strong> (<a href="https://github.com/itsPLK/ps5-y2jb-autoloader" target="_blank" rel="noopener">itsPLK/ps5-y2jb-autoloader</a>, built on Gezine's Y2JB framework) exploits the PS5 YouTube TV app (V8 JavaScript engine) via <code>download0.dat</code> and automatically boots <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>). Paired with <strong>Lapse</strong> (≤10.01) or <strong>ReLapse</strong> (up to <strong>13.60</strong>), it works on both <strong>Digital</strong> and <strong>Disc</strong> consoles.</p>
+
+<div class="callout tip"><div class="callout-title"><span aria-hidden="true">✓</span> WebKit Is the Recommended Go-To Method</div>
+<p>For most users on firmware <strong>1.00 – 14.42</strong>, start with <a href="webkit-umtx.html">WebKit + UMTX</a> (1.00–5.50), <a href="webkit-relapse.html">WebKit + ReLapse</a> (6.00–13.60), or <a href="webkit-elnino.html">WebKit + ElNino</a> (14.00–14.42) — no system backup restore or special YouTube app version required. Use <strong>Y2JB</strong> only as an optional alternative.</p>
+</div>
+
+<div class="callout info"><div class="callout-title"><span aria-hidden="true">i</span> Required Reading</div>
+<ul>
+  <li>Compatible Firmware: <strong>4.03 – 13.60</strong> (primary recommended path for <strong>8.00 – 13.60</strong> and Digital consoles on <strong>6.00 – 7.61</strong>).</li>
+  <li>Complete <a href="blocking-updates.html">Blocking Updates</a> first and keep YouTube auto-updates turned <strong>OFF</strong> — never accept a YouTube update prompt.</li>
+  <li>Choose <strong>Path A</strong> if you are starting fresh or do not have YouTube installed; choose <strong>Path B</strong> if you already have a compatible YouTube app and are installing or updating <code>download0.dat</code>.</li>
+</ul>
+</div>
+
+<h2 id="section-i-setting-up-youtube-download0dat">Section I - Setting Up YouTube &amp; <code>download0.dat</code><a class="header-anchor" href="#section-i-setting-up-youtube-download0dat" aria-label="Permalink to Section I - Setting Up YouTube &amp; download0.dat">#</a></h2>
+<div class="tabs" id="tabs-y2jb-setup"><div class="tab-list" role="tablist"><button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="backup">Path A: Fresh Backup Restore</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="update">Path B: Place / Update download0.dat</button></div><div class="tab-panel active" role="tabpanel" data-tab="backup"><div class="callout danger"><div class="callout-title"><span aria-hidden="true">×</span> Backup Restore Overwrites Console User Data</div><p>Using <strong>Restore PS5</strong> replaces existing accounts and user data on the console. Back up any personal saves you want to keep before restoring a Y2JB system backup.</p></div><ol>
+  <li>Format a USB flash drive as <strong>exFAT</strong> or <strong>FAT32</strong> (MBR partition table).</li>
+  <li>Download a firmware-matched <strong>Y2JB Autoloader System Backup</strong> (for example matching YouTube <code>v01.000.003</code> for 4.03–12.40).</li>
+  <li>Extract the backup directly to the root of your USB drive so the folder structure is <code>PS5/BACKUP/...</code>.</li>
+  <li>Plug the USB drive into your PS5 and navigate to <strong>Settings</strong> → <strong>System</strong> → <strong>System Software</strong> → <strong>Backup and Restore</strong> → <strong>Restore PS5</strong>.</li>
+  <li>Select the backup archive on your USB drive and confirm the restore. The PS5 restarts automatically with the compatible <strong>YouTube</strong> app ready to use.</li>
+  <li>Verify automatic app updates stay <strong>OFF</strong> under <strong>Settings</strong> → <strong>Saved Data and Game/App Settings</strong> → <strong>Automatic Updates</strong>.</li>
+</ol></div><div class="tab-panel" role="tabpanel" data-tab="update"><ol>
+  <li>Confirm the installed <strong>YouTube</strong> app matches the version required by your firmware and release notes (e.g. <code>v01.000.003</code> for firmware 4.03–12.40).</li>
+  <li>Download the latest <code>download0.dat</code> from <a href="https://github.com/itsPLK/ps5-y2jb-autoloader" target="_blank" rel="noopener">itsPLK/ps5-y2jb-autoloader</a> Releases.</li>
+  <li>Open your file manager (such as <strong>BFpilot</strong> at <code>http://&lt;PS5_IP&gt;:5905/</code>) and navigate to your YouTube region's Title ID directory (<code>PPSA01650</code>, <code>PPSA01651</code>, or <code>PPSA01652</code>):</li>
+</ol><div class="code-wrap"><div class="code-header"><span>path</span><button type="button" class="copy-btn">Copy</button></div><pre><code>/user/download/PPSA0165*/download0.dat</code></pre></div><ol start="4">
+  <li>Upload/replace <code>download0.dat</code> in that folder. (Depending on your loader build, cache assets map into <code>/mnt/sandbox/PPSA01650_000/download0/cache/...</code> automatically when YouTube runs.)</li>
+</ol></div></div>
+
+<h2 id="section-ii-placing-autoloadtxt-pldmgrelf">Section II - Placing <code>autoload.txt</code> &amp; <code>pldmgr.elf</code><a class="header-anchor" href="#section-ii-placing-autoloadtxt-pldmgrelf" aria-label="Permalink to Section II - Placing autoload.txt &amp; pldmgr.elf">#</a></h2>
+<p>The Y2JB Autoloader checks the same priority order as other <code>itsPLK</code> autoloaders (USB app-specific → internal app-specific → USB generic → <code>/data/ps5_autoloader/</code>). If no <code>autoload.txt</code> exists, it falls back directly to the built-in <strong>PS5 Payload Manager</strong> web UI.</p>
+<ol>
+  <li>Download the latest <code>pldmgr.elf</code> from <a href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener">itsPLK/ps5-payload-manager</a>.</li>
+  <li>Place <code>pldmgr.elf</code> and a minimal single-line <code>autoload.txt</code> inside <code>/data/ps5_autoloader/</code> (or <code>/mnt/usb0/ps5_autoloader/</code>):</li>
+</ol>
+
+<div class="code-wrap"><div class="code-header"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code># /data/ps5_autoloader/autoload.txt (recommended: only launch Payload Manager)
+pldmgr.elf</code></pre></div>
+
+<div class="callout tip"><div class="callout-title"><span aria-hidden="true">✓</span> Avoid Conflicting Entries in autoload.txt</div>
+<p>Keep only <code>pldmgr.elf</code> inside <code>autoload.txt</code> rather than stacking raw kernel payloads directly in text. Let <strong>PS5 Payload Manager</strong> handle order and delays for <strong>nanoDNS</strong>, <strong>kstuff-ng</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong>.</p>
+</div>
+
+<h2 id="section-iii-launching-y2jb-ps5-payload-manager">Section III - Launching Y2JB &amp; PS5 Payload Manager<a class="header-anchor" href="#section-iii-launching-y2jb-ps5-payload-manager" aria-label="Permalink to Section III - Launching Y2JB &amp; PS5 Payload Manager">#</a></h2>
+<ol>
+  <li>Verify updates are blocked (either Nomadic DNS <code>62.210.38.117</code> or <code>127.0.0.1</code> once <strong>nanoDNS</strong> is configured).</li>
+  <li>On a fresh boot, wait <strong>20–30 seconds</strong> on the PS5 home screen.</li>
+  <li>Switch to the <strong>Media</strong> tab and launch <strong>YouTube</strong>.</li>
+  <li>Wait hands-off while <code>download0.dat</code> triggers Y2JB, executes <strong>Lapse</strong> (4.03–10.01) or <strong>ReLapse</strong> (10.20–13.60), and launches <strong>PS5 Payload Manager</strong> on port <code>8084</code>.</li>
+  <li>Switch to the <strong>Media</strong> tab on your PS5 and open <strong>PS5 Payload Manager</strong>.</li>
+</ol>
+
+<div class="callout continue"><div class="callout-title"><span aria-hidden="true">→</span> Continue</div><p>Continue to <a href="core-payloads.html">nanoDNS &amp; kstuff-ng</a>. Open PS5 Payload Manager from the PS5 Media tab and install your core payloads.</p></div>
+
+        <nav class="page-nav" id="page-nav" aria-label="Guide steps"><a class="page-nav-link prev" href="blocking-updates.html"><span class="page-nav-dir">← Previous</span><span class="page-nav-title">Blocking Updates</span></a><a class="page-nav-link next" href="core-payloads.html"><span class="page-nav-dir">Next →</span><span class="page-nav-title">nanoDNS &amp; kstuff-ng</span></a></nav>
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#section-i-setting-up-youtube-download0dat">Section I - Setting Up YouTube &amp; download0.dat</a></li><li><a class="toc-link depth-2" href="#section-ii-placing-autoloadtxt-pldmgrelf">Section II - Placing autoload.txt &amp; pldmgr.elf</a></li><li><a class="toc-link depth-2" href="#section-iii-launching-y2jb-ps5-payload-manager">Section III - Launching Y2JB &amp; PS5 Payload Manager</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

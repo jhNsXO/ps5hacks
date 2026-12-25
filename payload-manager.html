@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 Payload Manager Guide (Port 8084) &amp; autoload.txt Order</title>
+  <meta name="description" content="Complete guide to itsPLK/ps5-payload-manager (port 8084): supported Autoloaders, 4-tier autoload.txt priority, delays, elfldr ordering, and home screen shortcut.">
+  <meta name="keywords" content="PS5 Payload Manager, pldmgr.elf, port 8084, autoload.txt, PS5 autoloader, PS5 jailbreak, PS5 homebrew">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/payload-manager.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PS5 Payload Manager Guide (Port 8084) &amp; autoload.txt Order">
+  <meta property="og:description" content="Complete guide to itsPLK/ps5-payload-manager (port 8084): supported Autoloaders, 4-tier autoload.txt priority, delays, elfldr ordering, and home screen shortcut.">
+  <meta property="og:url" content="https://ps5hacks.com/payload-manager.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PS5 Payload Manager Guide (Port 8084) &amp; autoload.txt Order">
+  <meta name="twitter:description" content="Complete guide to itsPLK/ps5-payload-manager (port 8084): supported Autoloaders, 4-tier autoload.txt priority, delays, elfldr ordering, and home screen shortcut.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/payload-manager.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Extras & Reference","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"PS5 Payload Manager","item":"https://ps5hacks.com/payload-manager.html"}]},{"@type":"TechArticle","@id":"https://ps5hacks.com/payload-manager.html#article","headline":"PS5 Payload Manager Guide (Port 8084) & autoload.txt Order","description":"Complete guide to itsPLK/ps5-payload-manager (port 8084): supported Autoloaders, 4-tier autoload.txt priority, delays, elfldr ordering, and home screen shortcut.","url":"https://ps5hacks.com/payload-manager.html","image":"https://ps5hacks.com/assets/og-card.png","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 Payload Manager, pldmgr.elf, port 8084, autoload.txt, PS5 autoloader, PS5 jailbreak, PS5 homebrew","author":{"@type":"Organization","name":"PS5 Hacks Guide"},"publisher":{"@type":"Organization","name":"PS5 Hacks Guide"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ps5hacks.com/payload-manager.html"}}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link" href="key-information.html"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="webkit-umtx.html"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link" href="y2jb.html"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="core-payloads.html"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link" href="finalizing-setup.html"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link active" href="payload-manager.html" aria-current="page"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link" href="rest-mode-maintenance.html"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link" href="troubleshooting.html"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="payload-manager.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Extras &amp; Reference</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">PS5 Payload Manager</span></nav><h1>PS5 Payload Manager</h1>
+        
+<p><strong>PS5 Payload Manager</strong> (<a href="https://github.com/itsPLK/ps5-payload-manager" target="_blank" rel="noopener">itsPLK/ps5-payload-manager</a>, <code>pldmgr.elf</code>) is the central web dashboard that replaces manual payload pushing. Once started by your Autoloader, it runs locally on port <code>8084</code> and handles installing, updating, organizing, and auto-starting every payload in your stack.</p>
+
+<h2 id="accessing-the-dashboard-via-the-ps5-media-tab">Accessing the Dashboard (Via the PS5 Media Tab)<a class="header-anchor" href="#accessing-the-dashboard-via-the-ps5-media-tab" aria-label="Permalink to Accessing the Dashboard (Via the PS5 Media Tab)">#</a></h2>
+<ol>
+  <li>Confirm your Autoloader finished and launched <code>pldmgr.elf</code>.</li>
+  <li>Return to the PS5 home screen, switch to the <strong>Media</strong> tab, and launch <strong>PS5 Payload Manager</strong> directly — no PC, no phone, and no need to type <code>127.0.0.1</code>.</li>
+</ol>
+
+<div class="callout info"><div class="callout-title"><span aria-hidden="true">i</span> Optional LAN Browser Access</div>
+<p>If you ever prefer typing on a phone or computer keyboard, Payload Manager is also reachable on your local network at <code>http://&lt;PS5_IP&gt;:8084</code>.</p>
+</div>
+
+<h2 id="supported-autoloaders">Supported Autoloaders<a class="header-anchor" href="#supported-autoloaders" aria-label="Permalink to Supported Autoloaders">#</a></h2>
+<p>PS5 Payload Manager pairs directly with the automated entry-point ecosystem maintained by <code>itsPLK</code> and community contributors:</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Autoloader</th>
+        <th>Repository</th>
+        <th>Entry Point</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>WebKit Autoloader</strong> <em>(Go-To)</em></td>
+        <td><a href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener">itsPLK/ps5-webkit-autoloader</a></td>
+        <td>User's Guide / Offline home screen app (3.00–13.60; UMTX2 &amp; ReLapse)</td>
+      </tr>
+      <tr>
+        <td><strong>ElNino Autoloader</strong> <em>(Go-To 14.xx)</em></td>
+        <td><a href="https://github.com/BreadJS/elnino" target="_blank" rel="noopener">BreadJS/elnino</a></td>
+        <td>User's Guide / Offline home screen app <code>ELNA00001</code> (14.00–14.42)</td>
+      </tr>
+      <tr>
+        <td><strong>Y2JB Autoloader</strong> <em>(Alt)</em></td>
+        <td><a href="https://github.com/itsPLK/ps5-y2jb-autoloader" target="_blank" rel="noopener">itsPLK/ps5-y2jb-autoloader</a></td>
+        <td>YouTube TV app (optional alternative, 4.03–13.60)</td>
+      </tr>
+      <tr>
+        <td><strong>Lua Autoloader</strong> <em>(Alt)</em></td>
+        <td><a href="https://github.com/itsPLK/ps5-lua-autoloader" target="_blank" rel="noopener">itsPLK/ps5-lua-autoloader</a></td>
+        <td>Compatible Lua game save (optional alternative, 2.00–12.70+)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="managing-repositories-updates-on-console">Managing Repositories &amp; Updates (On-Console)<a class="header-anchor" href="#managing-repositories-updates-on-console" aria-label="Permalink to Managing Repositories &amp; Updates (On-Console)">#</a></h2>
+<ul>
+  <li><strong>Install &amp; update directly from your PS5:</strong> Pull <strong>nanoDNS</strong>, <strong>kstuff-ng</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong> directly from the built-in <strong>Repositories</strong> tab in the PS5 browser — no PC needed.</li>
+  <li><strong>Custom repositories:</strong> Add extra community GitHub repositories right in the manager settings to install and track specialized homebrew tools from your console.</li>
+  <li><strong>Always ready in Media:</strong> <strong>PS5 Payload Manager</strong> automatically creates an entry under your PS5 <strong>Media</strong> tab so you can open it in one tap right from your TV.</li>
+</ul>
+
+<h2 id="autoloader-directory-priority-4-tier-search">Autoloader Directory Priority (4-Tier Search)<a class="header-anchor" href="#autoloader-directory-priority-4-tier-search" aria-label="Permalink to Autoloader Directory Priority (4-Tier Search)">#</a></h2>
+<p>All <code>itsPLK</code> autoloaders look for <code>autoload.txt</code> in this exact priority order (highest first):</p>
+<ol>
+  <li><code>/mnt/usb[0-7]/ps5_autoloader_&lt;app&gt;/autoload.txt</code> <em>(app-specific USB)</em></li>
+  <li><code>/data/ps5_autoloader_&lt;app&gt;/autoload.txt</code> <em>(app-specific internal)</em></li>
+  <li><code>/mnt/usb[0-7]/ps5_autoloader/autoload.txt</code> <em>(generic USB)</em></li>
+  <li><code>/data/ps5_autoloader/autoload.txt</code> <em>(generic internal — recommended)</em></li>
+</ol>
+<p>If no <code>autoload.txt</code> file is found, the autoloader automatically falls back to launching the built-in <strong>PS5 Payload Manager</strong> UI.</p>
+
+<h2 id="configuring-autoloadtxt-order-delays">Configuring <code>autoload.txt</code>, Order &amp; Delays<a class="header-anchor" href="#configuring-autoloadtxt-order-delays" aria-label="Permalink to Configuring autoload.txt , Order &amp; Delays">#</a></h2>
+<p><strong>Best practice:</strong> put <strong>only</strong> <code>pldmgr.elf</code> inside <code>/data/ps5_autoloader/autoload.txt</code>. Stacking conflicting payloads directly in the text file is a common cause of kernel panics. Instead, manage everything inside Payload Manager's <strong>Autoload</strong> tab using <strong>Autoload Delay</strong> (initial wait) and <strong>Add Delay</strong> (1–3s pauses between heavy payloads):</p>
+<ol>
+  <li><strong>nanoDNS</strong> — binds <code>127.0.0.1:53</code> for local overrides &amp; update blocking first.</li>
+  <li><em>[Delay: 1–2s]</em></li>
+  <li><strong>kstuff-ng</strong> — applies FPKG, FSELF, NPDRM, and Rest Mode kernel patches.</li>
+  <li><em>[Delay: 2–3s]</em></li>
+  <li><strong>ShadowMount+</strong> — begins scanning <code>/data/homebrew</code> and <code>/mnt/usb*</code> and auto-mounting backups.</li>
+  <li><strong>BFpilot</strong> — optional on startup (port <code>5905</code>, tile <code>BFPL00001</code>) or launch on demand from Favorites.</li>
+</ol>
+
+<div class="callout warning"><div class="callout-title"><span aria-hidden="true">!</span> If You Ever Add elfldr</div>
+<p>Always place <code>elfldr</code> at the <strong>very end</strong> of your autoload list (or insert a delay right after it). Launching <code>elfldr</code> replaces the active payload listener on the fly, causing anything immediately behind it to fail.</p>
+</div>
+
+<div class="callout tip"><div class="callout-title"><span aria-hidden="true">✓</span> Favorites for One-Tap Launching</div>
+<p>Star your most-used payloads in the <strong>Favorites</strong> tab for quick launching whenever you open <strong>PS5 Payload Manager</strong> from the PS5 <strong>Media</strong> tab.</p>
+</div>
+
+<h2 id="troubleshooting-the-media-tab-entry-port-8084">Troubleshooting the Media Tab Entry &amp; Port <code>8084</code><a class="header-anchor" href="#troubleshooting-the-media-tab-entry-port-8084" aria-label="Permalink to Troubleshooting the Media Tab Entry &amp; Port 8084">#</a></h2>
+<p>If <strong>PS5 Payload Manager</strong> does not appear under the PS5 <strong>Media</strong> tab or fails to open, confirm your Autoloader finished and launched <code>pldmgr.elf</code> (and that your <code>autoload.txt</code> contains <code>pldmgr.elf</code> or is omitted for fallback), then return to the home screen or restart once. If using optional LAN access (<code>http://&lt;PS5_IP&gt;:8084</code>), verify both devices share the same subnet and re-check the PS5 IP under <strong>Settings → Network → Connection Status</strong>.</p>
+
+        
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#accessing-the-dashboard-via-the-ps5-media-tab">Accessing the Dashboard (Via the PS5 Media Tab)</a></li><li><a class="toc-link depth-2" href="#supported-autoloaders">Supported Autoloaders</a></li><li><a class="toc-link depth-2" href="#managing-repositories-updates-on-console">Managing Repositories &amp; Updates (On-Console)</a></li><li><a class="toc-link depth-2" href="#autoloader-directory-priority-4-tier-search">Autoloader Directory Priority (4-Tier Search)</a></li><li><a class="toc-link depth-2" href="#configuring-autoloadtxt-order-delays">Configuring autoload.txt , Order &amp; Delays</a></li><li><a class="toc-link depth-2" href="#troubleshooting-the-media-tab-entry-port-8084">Troubleshooting the Media Tab Entry &amp; Port 8084</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

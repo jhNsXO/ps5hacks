@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 Jailbreak Troubleshooting — ElNino, ReLapse, DNS &amp; kstuff-ng Fixes</title>
+  <meta name="description" content="Fix common PS5 jailbreak errors: ElNino no-observer-client, WebKit memory loops, ISP DNS hijacking, autoload delays, kstuff-ng panics, ShadowMount+ mounts, and BFpilot.">
+  <meta name="keywords" content="PS5 jailbreak troubleshooting, ElNino no-observer-client, PS5 DNS not working, PS5 kstuff-ng crash, ShadowMount+ not showing games, BFpilot port 5905">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/troubleshooting.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PS5 Jailbreak Troubleshooting — ElNino, ReLapse, DNS &amp; kstuff-ng Fixes">
+  <meta property="og:description" content="Fix common PS5 jailbreak errors: ElNino no-observer-client, WebKit memory loops, ISP DNS hijacking, autoload delays, kstuff-ng panics, ShadowMount+ mounts, and BFpilot.">
+  <meta property="og:url" content="https://ps5hacks.com/troubleshooting.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PS5 Jailbreak Troubleshooting — ElNino, ReLapse, DNS &amp; kstuff-ng Fixes">
+  <meta name="twitter:description" content="Fix common PS5 jailbreak errors: ElNino no-observer-client, WebKit memory loops, ISP DNS hijacking, autoload delays, kstuff-ng panics, ShadowMount+ mounts, and BFpilot.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/troubleshooting.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Extras & Reference","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"Troubleshooting","item":"https://ps5hacks.com/troubleshooting.html"}]},{"@type":"TechArticle","@id":"https://ps5hacks.com/troubleshooting.html#article","headline":"PS5 Jailbreak Troubleshooting — ElNino, ReLapse, DNS & kstuff-ng Fixes","description":"Fix common PS5 jailbreak errors: ElNino no-observer-client, WebKit memory loops, ISP DNS hijacking, autoload delays, kstuff-ng panics, ShadowMount+ mounts, and BFpilot.","url":"https://ps5hacks.com/troubleshooting.html","image":"https://ps5hacks.com/assets/og-card.png","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 jailbreak troubleshooting, ElNino no-observer-client, PS5 DNS not working, PS5 kstuff-ng crash, ShadowMount+ not showing games, BFpilot port 5905","author":{"@type":"Organization","name":"PS5 Hacks Guide"},"publisher":{"@type":"Organization","name":"PS5 Hacks Guide"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ps5hacks.com/troubleshooting.html"}}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link active" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link" href="key-information.html"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="webkit-umtx.html"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link" href="y2jb.html"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="core-payloads.html"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link" href="finalizing-setup.html"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="payload-manager.html"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link" href="rest-mode-maintenance.html"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link active" href="troubleshooting.html" aria-current="page"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="troubleshooting.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Extras &amp; Reference</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Troubleshooting</span></nav><h1>Troubleshooting</h1>
+        
+<p>Use this page to diagnose common issues with Autoloaders, <strong>PS5 Payload Manager</strong>, <strong>nanoDNS</strong>, <strong>kstuff-ng</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong>.</p>
+
+<h2 id="autoloader-ps5-payload-manager-issues">Autoloader &amp; PS5 Payload Manager Issues<a class="header-anchor" href="#autoloader-ps5-payload-manager-issues" aria-label="Permalink to Autoloader &amp; PS5 Payload Manager Issues">#</a></h2>
+<h3 id="autoloadtxt-finishes-without-launching-pldmgrelf"><code>autoload.txt</code> finishes without launching <code>pldmgr.elf</code><a class="header-anchor" href="#autoloadtxt-finishes-without-launching-pldmgrelf" aria-label="Permalink to autoload.txt finishes without launching pldmgr.elf">#</a></h3>
+<ul>
+  <li>Verify the filename is spelled exactly <code>pldmgr.elf</code> and matches the path listed in your <code>autoload.txt</code>.</li>
+  <li>Check that the USB drive (for Lua USB layouts) is formatted <strong>exFAT</strong> or <strong>FAT32</strong> with an <strong>MBR</strong> partition table (not GPT).</li>
+  <li>Re-check the exact directory hierarchy required by your specific autoloader repo (<code>ps5-y2jb-autoloader</code> or <code>ps5-lua-autoloader</code>).</li>
+</ul>
+
+<h3 id="ps5-payload-manager-does-not-appear-in-the-media-tab-or-fails-to-load">PS5 Payload Manager does not appear in the Media tab or fails to load<a class="header-anchor" href="#ps5-payload-manager-does-not-appear-in-the-media-tab-or-fails-to-load" aria-label="Permalink to PS5 Payload Manager does not appear in the Media tab or fails to load">#</a></h3>
+<ul>
+  <li>Ensure the autoloader succeeded and displayed a launch notification for <code>pldmgr.elf</code>.</li>
+  <li>If the entry does not show up in the <strong>Media</strong> tab right away, return to the home screen or wait a few seconds (or reboot and re-run your autoloader).</li>
+  <li>If using optional LAN access (<code>http://&lt;PS5_IP&gt;:8084</code>) from a phone or PC, confirm both devices share the same local subnet (no Guest Wi-Fi isolation) and verify the PS5 IP under <strong>Settings → Network → Connection Status</strong>.</li>
+</ul>
+
+<h2 id="elnino-1400-1442-issues">ElNino (<code>14.00 – 14.42</code>) Issues<a class="header-anchor" href="#elnino-1400-1442-issues" aria-label="Permalink to ElNino ( 14.00 – 14.42 ) Issues">#</a></h2>
+<h3 id="no-observer-client-error-or-exploit-fails-to-complete"><code>no-observer-client</code> error or exploit fails to complete<a class="header-anchor" href="#no-observer-client-error-or-exploit-fails-to-complete" aria-label="Permalink to no-observer-client error or exploit fails to complete">#</a></h3>
+<ul>
+  <li>Reboot your PS5 cleanly, clear browser cookies and website data in Settings, wait <strong>20–30 seconds</strong> on the home screen, and relaunch <strong>User's Guide</strong> (or <code>ELNA00001</code>).</li>
+  <li>14.xx stability can differ between original "Fat", Slim, and Pro models — 2 to 3 retries can be normal.</li>
+</ul>
+
+<h3 id="elnino-dns-1518059238-45566785-opens-sonys-manual">ElNino DNS (<code>151.80.59.238</code> / <code>45.56.67.85</code>) opens Sony's manual<a class="header-anchor" href="#elnino-dns-1518059238-45566785-opens-sonys-manual" aria-label="Permalink to ElNino DNS ( 151.80.59.238 / 45.56.67.85 ) opens Sony&#x27;s manual">#</a></h3>
+<ul>
+  <li>Your ISP may be hijacking port <code>53</code> DNS, or the public host may be under heavy load. Try the alternate DNS IP (<code>45.56.67.85</code>), verify Secondary DNS is <code>0.0.0.0</code>, or check for an ISP DNS block.</li>
+</ul>
+
+<h3 id="elna00001-shortcut-does-not-work-immediately-after-install"><code>ELNA00001</code> shortcut does not work immediately after install<a class="header-anchor" href="#elna00001-shortcut-does-not-work-immediately-after-install" aria-label="Permalink to ELNA00001 shortcut does not work immediately after install">#</a></h3>
+<ul>
+  <li><strong>Reboot your PS5 once</strong> after installing the Offline ElNino Autoloader so the shortcut and cached files register properly.</li>
+</ul>
+
+<h3 id="kernel-panic-after-loading-kstuff-ng-on-14xx">Kernel panic after loading <code>kstuff-ng</code> on 14.xx<a class="header-anchor" href="#kernel-panic-after-loading-kstuff-ng-on-14xx" aria-label="Permalink to Kernel panic after loading kstuff-ng on 14.xx">#</a></h3>
+<ul>
+  <li>Use <a href="https://github.com/Fenix46/kstuff-ng-14.xx" target="_blank" rel="noopener">Fenix46/kstuff-ng-14.xx</a> for <strong>14.00 – 14.42</strong> (not the <code>1.00–13.60</code> <code>EchoStretch/kstuff-ng</code> build), and confirm no second <code>kstuff</code> instance is already running.</li>
+</ul>
+
+<h2 id="webkit-autoloader-relapse-issues">WebKit Autoloader &amp; ReLapse Issues<a class="header-anchor" href="#webkit-autoloader-relapse-issues" aria-label="Permalink to WebKit Autoloader &amp; ReLapse Issues">#</a></h2>
+<h3 id="users-guide-does-not-load-webkit-autoloader-host">User's Guide does not load <code>webkit-autoloader-host</code><a class="header-anchor" href="#users-guide-does-not-load-webkit-autoloader-host" aria-label="Permalink to User&#x27;s Guide does not load webkit-autoloader-host">#</a></h3>
+<ul>
+  <li>Confirm your PS5 Manual <strong>Primary DNS</strong> matches your PC's exact local IP address (and Secondary DNS is <code>0.0.0.0</code>).</li>
+  <li>Allow the Python script/executable through your PC firewall on your private LAN for <strong>port 53 (UDP/TCP DNS)</strong> and <strong>port 80 (HTTP)</strong>.</li>
+  <li>Make sure your PC and PS5 are on the same local subnet (not isolated by Guest Wi-Fi / AP isolation).</li>
+</ul>
+
+<h3 id="webkit-autoloader-home-screen-shortcut-fails-right-after-install">WebKit Autoloader home screen shortcut fails right after install<a class="header-anchor" href="#webkit-autoloader-home-screen-shortcut-fails-right-after-install" aria-label="Permalink to WebKit Autoloader home screen shortcut fails right after install">#</a></h3>
+<ul>
+  <li><strong>Reboot your PS5 once</strong> after the installer completes so the home screen app registers cleanly.</li>
+  <li>On cold boots, wait <strong>20–30 seconds</strong> on the home screen before launching the app.</li>
+</ul>
+
+<h3 id="relapse-randomly-freezes-or-shuts-off-the-ps5">ReLapse randomly freezes or shuts off the PS5<a class="header-anchor" href="#relapse-randomly-freezes-or-shuts-off-the-ps5" aria-label="Permalink to ReLapse randomly freezes or shuts off the PS5">#</a></h3>
+<ul>
+  <li>Kernel exploits using race conditions occasionally panic. Wait 10 seconds, power back on (let storage repair finish if shown), wait 20–30 seconds on the home screen, and retry the <strong>WebKit Autoloader</strong> app.</li>
+</ul>
+
+<h2 id="webkit-y2jb-lua-entry-issues">WebKit / Y2JB / Lua Entry Issues<a class="header-anchor" href="#webkit-y2jb-lua-entry-issues" aria-label="Permalink to WebKit / Y2JB / Lua Entry Issues">#</a></h2>
+<h3 id="webkit-there-is-not-enough-free-system-memory-loop">WebKit "There is not enough free system memory" loop<a class="header-anchor" href="#webkit-there-is-not-enough-free-system-memory-loop" aria-label="Permalink to WebKit &quot;There is not enough free system memory&quot; loop">#</a></h3>
+<ul>
+  <li>Press <span class="ps-btn circle">○</span> to dismiss — seeing 1–3 pop-ups before success is normal on PSFree/UMTX2.</li>
+  <li>If it loops endlessly, close the User's Guide, clear cache, re-cache the host, wait 30 seconds after reboot, and retry.</li>
+</ul>
+
+<h3 id="youtube-prompts-to-update-or-sign-in-y2jb-autoloader">YouTube prompts to update or sign in (Y2JB Autoloader)<a class="header-anchor" href="#youtube-prompts-to-update-or-sign-in-y2jb-autoloader" aria-label="Permalink to YouTube prompts to update or sign in (Y2JB Autoloader)">#</a></h3>
+<ul>
+  <li>Press <span class="ps-btn circle">○</span> to cancel — never accept an app update prompt.</li>
+  <li>Double-check your PS5 Proxy Server IP/port and make sure your PC firewall allows inbound LAN traffic on that port.</li>
+</ul>
+
+<h2 id="dns-update-blocking-issues">DNS &amp; Update-Blocking Issues<a class="header-anchor" href="#dns-update-blocking-issues" aria-label="Permalink to DNS &amp; Update-Blocking Issues">#</a></h2>
+<h3 id="nomadic-dns-6221038117-still-reaches-sony-or-opens-the-official-users-guide">Nomadic DNS (<code>62.210.38.117</code>) still reaches Sony or opens the official User's Guide<a class="header-anchor" href="#nomadic-dns-6221038117-still-reaches-sony-or-opens-the-official-users-guide" aria-label="Permalink to Nomadic DNS ( 62.210.38.117 ) still reaches Sony or opens the official User&#x27;s Guide">#</a></h3>
+<ul>
+  <li>Your ISP may be using <strong>transparent DNS hijacking</strong> (forcing port <code>53</code> traffic through its own servers), or the public DNS server may be temporarily down.</li>
+  <li>Disconnect from the internet immediately and switch to <strong><code>127.0.0.1</code> / <code>0.0.0.0</code> with nanoDNS</strong> or block Sony's domains directly in your router firewall.</li>
+</ul>
+
+<h3 id="ps5-says-no-internet-on-cold-boot-after-setting-dns-to-127001">PS5 says "No Internet" on cold boot after setting DNS to <code>127.0.0.1</code><a class="header-anchor" href="#ps5-says-no-internet-on-cold-boot-after-setting-dns-to-127001" aria-label="Permalink to PS5 says &quot;No Internet&quot; on cold boot after setting DNS to 127.0.0.1">#</a></h3>
+<ul>
+  <li><strong>This is normal.</strong> Until your Autoloader launches <strong>nanoDNS</strong>, nothing is listening on <code>127.0.0.1:53</code> — protecting your console completely before the jailbreak activates.</li>
+</ul>
+
+<h2 id="nanodns-kstuff-ng-issues">nanoDNS &amp; kstuff-ng Issues<a class="header-anchor" href="#nanodns-kstuff-ng-issues" aria-label="Permalink to nanoDNS &amp; kstuff-ng Issues">#</a></h2>
+<h3 id="payloads-fail-midway-through-payload-managers-autoload-list">Payloads fail midway through Payload Manager's Autoload list<a class="header-anchor" href="#payloads-fail-midway-through-payload-managers-autoload-list" aria-label="Permalink to Payloads fail midway through Payload Manager&#x27;s Autoload list">#</a></h3>
+<ul>
+  <li>Add a <strong>1–2 second delay</strong> after <code>nanoDNS</code> and a <strong>2–3 second delay</strong> after <code>kstuff-ng</code> using <strong>Add Delay</strong> in the Autoload tab.</li>
+  <li>If <code>elfldr</code> is in your autoload list, move it to the <strong>very end</strong> (or put a delay immediately after it) because it replaces the active listener socket on the fly.</li>
+</ul>
+
+<h3 id="system-hangs-or-kernel-panics-right-after-loading-kstuff-ng">System hangs or kernel panics right after loading kstuff-ng<a class="header-anchor" href="#system-hangs-or-kernel-panics-right-after-loading-kstuff-ng" aria-label="Permalink to System hangs or kernel panics right after loading kstuff-ng">#</a></h3>
+<ul>
+  <li>Make sure you are <strong>not</strong> loading two instances of <code>kstuff</code> (or re-running your autoloader after waking from Rest Mode).</li>
+  <li>Confirm your <code>kstuff.elf</code> release from <code>EchoStretch/kstuff-ng</code> explicitly supports your exact PS5 firmware version.</li>
+</ul>
+
+<h3 id="local-sites-or-lan-tools-fail-to-resolve-with-nanodns-running">Local sites or LAN tools fail to resolve with nanoDNS running<a class="header-anchor" href="#local-sites-or-lan-tools-fail-to-resolve-with-nanodns-running" aria-label="Permalink to Local sites or LAN tools fail to resolve with nanoDNS running">#</a></h3>
+<ul>
+  <li>Open <code>/data/nanodns/nanodns.ini</code> via <strong>BFpilot</strong> (<code>http://&lt;PS5_IP&gt;:5905/</code>) and verify your <code>[overrides]</code> wildcard rules are not blocking local hostnames.</li>
+</ul>
+
+<h3 id="y2jb-download0dat-does-not-trigger-the-exploit">Y2JB <code>download0.dat</code> does not trigger the exploit<a class="header-anchor" href="#y2jb-download0dat-does-not-trigger-the-exploit" aria-label="Permalink to Y2JB download0.dat does not trigger the exploit">#</a></h3>
+<ul>
+  <li>Verify the installed YouTube app matches the required version (for example <code>v01.000.003</code> for firmware 4.03–12.40).</li>
+  <li>Confirm <code>download0.dat</code> is placed in the exact Title ID folder for your region (<code>/user/download/PPSA01650/</code>, <code>PPSA01651/</code>, or <code>PPSA01652/</code>).</li>
+</ul>
+
+<h2 id="shadowmount-issues">ShadowMount+ Issues<a class="header-anchor" href="#shadowmount-issues" aria-label="Permalink to ShadowMount+ Issues">#</a></h2>
+<h3 id="game-backups-or-fpkgs-do-not-appear-fail-to-mount">Game backups or FPKGs do not appear / fail to mount<a class="header-anchor" href="#game-backups-or-fpkgs-do-not-appear-fail-to-mount" aria-label="Permalink to Game backups or FPKGs do not appear / fail to mount">#</a></h3>
+<ul>
+  <li>Verify <strong>kstuff-ng</strong> loaded <em>before</em> <strong>ShadowMount+</strong> (with a 2–3s delay) in Payload Manager's Autoload tab.</li>
+  <li>Keep folders <strong>one level deep</strong> (e.g. <code>/data/homebrew/PPSA12345/</code> or <code>/mnt/usb0/homebrew/PPSA12345/</code>) with <code>eboot.bin</code> inside — do not nest an extra parent folder.</li>
+  <li>If using custom <code>scanpath=</code> lines in <code>config.ini</code>, confirm your external drive matches the port number (<code>/mnt/usb0</code> vs <code>/mnt/usb1</code>).</li>
+  <li>Confirm external USB drives are formatted <strong>exFAT</strong> (not NTFS) with an <strong>MBR</strong> partition scheme.</li>
+</ul>
+
+<h2 id="bfpilot-issues">BFpilot Issues<a class="header-anchor" href="#bfpilot-issues" aria-label="Permalink to BFpilot Issues">#</a></h2>
+<h3 id="bfpilot-web-ui-port-5905-fails-to-load-or-bfpl00001-tile-is-missing">BFpilot web UI (port <code>5905</code>) fails to load or <code>BFPL00001</code> tile is missing<a class="header-anchor" href="#bfpilot-web-ui-port-5905-fails-to-load-or-bfpl00001-tile-is-missing" aria-label="Permalink to BFpilot web UI (port 5905 ) fails to load or BFPL00001 tile is missing">#</a></h3>
+<ul>
+  <li>Confirm <strong>BFpilot</strong> is running inside <strong>PS5 Payload Manager</strong> (or added to your Autoload tab).</li>
+  <li>Access <code>http://&lt;PS5_IP&gt;:5905/</code> from a PC/phone on the same LAN, or <code>http://127.0.0.1:5905/</code> directly from the PS5.</li>
+  <li>If the <code>BFPL00001</code> home screen tile does not appear immediately, return to the home screen or re-register it using the latest <code>ItsBlurf/BFpilot</code> release.</li>
+</ul>
+
+<h3 id="smb23-network-share-fails-to-connect">SMB2/3 network share fails to connect<a class="header-anchor" href="#smb23-network-share-fails-to-connect" aria-label="Permalink to SMB2/3 network share fails to connect">#</a></h3>
+<ul>
+  <li>Verify the server supports <strong>SMB2 or SMB3</strong> (legacy SMB1 is not supported).</li>
+  <li>Double-check share name, username/password, and firewall rules on the host PC or NAS.</li>
+</ul>
+
+        
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#autoloader-ps5-payload-manager-issues">Autoloader &amp; PS5 Payload Manager Issues</a></li><li><a class="toc-link depth-3" href="#autoloadtxt-finishes-without-launching-pldmgrelf">autoload.txt finishes without launching pldmgr.elf</a></li><li><a class="toc-link depth-3" href="#ps5-payload-manager-does-not-appear-in-the-media-tab-or-fails-to-load">PS5 Payload Manager does not appear in the Media tab or fails to load</a></li><li><a class="toc-link depth-2" href="#elnino-1400-1442-issues">ElNino ( 14.00 – 14.42 ) Issues</a></li><li><a class="toc-link depth-3" href="#no-observer-client-error-or-exploit-fails-to-complete">no-observer-client error or exploit fails to complete</a></li><li><a class="toc-link depth-3" href="#elnino-dns-1518059238-45566785-opens-sonys-manual">ElNino DNS ( 151.80.59.238 / 45.56.67.85 ) opens Sony&#x27;s manual</a></li><li><a class="toc-link depth-3" href="#elna00001-shortcut-does-not-work-immediately-after-install">ELNA00001 shortcut does not work immediately after install</a></li><li><a class="toc-link depth-3" href="#kernel-panic-after-loading-kstuff-ng-on-14xx">Kernel panic after loading kstuff-ng on 14.xx</a></li><li><a class="toc-link depth-2" href="#webkit-autoloader-relapse-issues">WebKit Autoloader &amp; ReLapse Issues</a></li><li><a class="toc-link depth-3" href="#users-guide-does-not-load-webkit-autoloader-host">User&#x27;s Guide does not load webkit-autoloader-host</a></li><li><a class="toc-link depth-3" href="#webkit-autoloader-home-screen-shortcut-fails-right-after-install">WebKit Autoloader home screen shortcut fails right after install</a></li><li><a class="toc-link depth-3" href="#relapse-randomly-freezes-or-shuts-off-the-ps5">ReLapse randomly freezes or shuts off the PS5</a></li><li><a class="toc-link depth-2" href="#webkit-y2jb-lua-entry-issues">WebKit / Y2JB / Lua Entry Issues</a></li><li><a class="toc-link depth-3" href="#webkit-there-is-not-enough-free-system-memory-loop">WebKit &quot;There is not enough free system memory&quot; loop</a></li><li><a class="toc-link depth-3" href="#youtube-prompts-to-update-or-sign-in-y2jb-autoloader">YouTube prompts to update or sign in (Y2JB Autoloader)</a></li><li><a class="toc-link depth-2" href="#dns-update-blocking-issues">DNS &amp; Update-Blocking Issues</a></li><li><a class="toc-link depth-3" href="#nomadic-dns-6221038117-still-reaches-sony-or-opens-the-official-users-guide">Nomadic DNS ( 62.210.38.117 ) still reaches Sony or opens the official User&#x27;s Guide</a></li><li><a class="toc-link depth-3" href="#ps5-says-no-internet-on-cold-boot-after-setting-dns-to-127001">PS5 says &quot;No Internet&quot; on cold boot after setting DNS to 127.0.0.1</a></li><li><a class="toc-link depth-2" href="#nanodns-kstuff-ng-issues">nanoDNS &amp; kstuff-ng Issues</a></li><li><a class="toc-link depth-3" href="#payloads-fail-midway-through-payload-managers-autoload-list">Payloads fail midway through Payload Manager&#x27;s Autoload list</a></li><li><a class="toc-link depth-3" href="#system-hangs-or-kernel-panics-right-after-loading-kstuff-ng">System hangs or kernel panics right after loading kstuff-ng</a></li><li><a class="toc-link depth-3" href="#local-sites-or-lan-tools-fail-to-resolve-with-nanodns-running">Local sites or LAN tools fail to resolve with nanoDNS running</a></li><li><a class="toc-link depth-3" href="#y2jb-download0dat-does-not-trigger-the-exploit">Y2JB download0.dat does not trigger the exploit</a></li><li><a class="toc-link depth-2" href="#shadowmount-issues">ShadowMount+ Issues</a></li><li><a class="toc-link depth-3" href="#game-backups-or-fpkgs-do-not-appear-fail-to-mount">Game backups or FPKGs do not appear / fail to mount</a></li><li><a class="toc-link depth-2" href="#bfpilot-issues">BFpilot Issues</a></li><li><a class="toc-link depth-3" href="#bfpilot-web-ui-port-5905-fails-to-load-or-bfpl00001-tile-is-missing">BFpilot web UI (port 5905 ) fails to load or BFPL00001 tile is missing</a></li><li><a class="toc-link depth-3" href="#smb23-network-share-fails-to-connect">SMB2/3 network share fails to connect</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

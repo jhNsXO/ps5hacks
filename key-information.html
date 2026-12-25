@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Key Information — How PS5 Jailbreaks, HEN &amp; Homebrew Enablers Work</title>
+  <meta name="description" content="Learn how the PS5 jailbreak chain, HEN (Homebrew Enabler), WebKit Autoloaders, PS5 Payload Manager, nanoDNS, kstuff-ng, ShadowMount+, and BFpilot work together.">
+  <meta name="keywords" content="PS5 jailbreak architecture, PS5 HEN, PS5 homebrew enabler, PS5 semi-tethered jailbreak, kstuff-ng, PS5 Payload Manager, PS5 FPKG">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/key-information.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Key Information — How PS5 Jailbreaks, HEN &amp; Homebrew Enablers Work">
+  <meta property="og:description" content="Learn how the PS5 jailbreak chain, HEN (Homebrew Enabler), WebKit Autoloaders, PS5 Payload Manager, nanoDNS, kstuff-ng, ShadowMount+, and BFpilot work together.">
+  <meta property="og:url" content="https://ps5hacks.com/key-information.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Key Information — How PS5 Jailbreaks, HEN &amp; Homebrew Enablers Work">
+  <meta name="twitter:description" content="Learn how the PS5 jailbreak chain, HEN (Homebrew Enabler), WebKit Autoloaders, PS5 Payload Manager, nanoDNS, kstuff-ng, ShadowMount+, and BFpilot work together.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/key-information.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"Key Information","item":"https://ps5hacks.com/key-information.html"}]},{"@type":"TechArticle","@id":"https://ps5hacks.com/key-information.html#article","headline":"Key Information — How PS5 Jailbreaks, HEN & Homebrew Enablers Work","description":"Learn how the PS5 jailbreak chain, HEN (Homebrew Enabler), WebKit Autoloaders, PS5 Payload Manager, nanoDNS, kstuff-ng, ShadowMount+, and BFpilot work together.","url":"https://ps5hacks.com/key-information.html","image":"https://ps5hacks.com/assets/og-card.png","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 jailbreak architecture, PS5 HEN, PS5 homebrew enabler, PS5 semi-tethered jailbreak, kstuff-ng, PS5 Payload Manager, PS5 FPKG","author":{"@type":"Organization","name":"PS5 Hacks Guide"},"publisher":{"@type":"Organization","name":"PS5 Hacks Guide"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ps5hacks.com/key-information.html"}}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link active" href="key-information.html" aria-current="page"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="webkit-umtx.html"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link" href="y2jb.html"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="core-payloads.html"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link" href="finalizing-setup.html"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="payload-manager.html"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link" href="rest-mode-maintenance.html"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link" href="troubleshooting.html"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="key-information.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Guide</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Key Information</span></nav><h1>Key Information</h1>
+        
+<p>Before running any exploit on your PlayStation 5, it is important to understand how the modern modular PS5 homebrew pipeline works, how hardware revisions differ, and how to keep your console safe.</p>
+
+<h2 id="how-the-ps5-exploit-autoloader-pipeline-works">How the PS5 Exploit &amp; Autoloader Pipeline Works<a class="header-anchor" href="#how-the-ps5-exploit-autoloader-pipeline-works" aria-label="Permalink to How the PS5 Exploit &amp; Autoloader Pipeline Works">#</a></h2>
+<p>Every PS5 setup in this guide follows a streamlined four-stage pipeline in volatile memory (RAM):</p>
+<ol>
+  <li><strong>Userland Entry Point:</strong> Gains initial code execution inside the built-in <strong>WebKit / User's Guide browser</strong> via <strong>PSFree / UMTX2</strong> (1.00–5.50), <strong>ReLapse</strong> (6.00–13.60), or <strong>ElNino</strong> (14.00–14.42). (Optional alternatives: Y2JB YouTube app or Lua game saves.)</li>
+  <li><strong>Kernel Exploit:</strong> Escalates privileges from userland to ring-0 kernel access using <strong>UMTX2</strong> (1.00–5.50), <strong>ReLapse</strong> (6.00–13.60), <strong>ElNino</strong> (14.00–14.42), or <strong>Lapse</strong> (on Y2JB/Lua alternatives).</li>
+  <li><strong>Autoloader &amp; PS5 Payload Manager:</strong> The autoloader reads <code>/data/ps5_autoloader/autoload.txt</code> (or falls back automatically if missing) and boots <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>, port <code>8084</code>), eliminating manual <code>.elf</code> transfers from a PC.</li>
+  <li><strong>Modular Homebrew Stack:</strong> Payload Manager launches your configured payloads in order with short delays to avoid race conditions: <strong>nanoDNS</strong> (binding <code>127.0.0.1:53</code>), <strong>kstuff-ng</strong> (FPKG/FSELF/NPDRM patches + Rest Mode support), <strong>ShadowMount+</strong> (background game/backup auto-mounter), and <strong>BFpilot</strong> (browser-based file &amp; SMB manager on port <code>5905</code>).</li>
+</ol>
+
+<h2 id="semi-tethered-memory-vs-rest-mode">Semi-Tethered Memory vs. Rest Mode<a class="header-anchor" href="#semi-tethered-memory-vs-rest-mode" aria-label="Permalink to Semi-Tethered Memory vs. Rest Mode">#</a></h2>
+<p>Because the PS5's boot chain remains cryptographically verified, no permanent CFW is written to internal flash. When you:</p>
+<ul>
+  <li><strong>Power Off / Restart:</strong> RAM is wiped. You return to 100% stock firmware and simply re-run your Autoloader on the next boot.</li>
+  <li><strong>Enter Rest Mode (recommended):</strong> System RAM stays powered, and <strong>kstuff-ng</strong> handles Rest Mode transitions so your loaded stack stays active when you wake the console back up.</li>
+</ul>
+
+<h2 id="console-hardware-compatibility">Console Hardware Compatibility<a class="header-anchor" href="#console-hardware-compatibility" aria-label="Permalink to Console Hardware Compatibility">#</a></h2>
+<p>Every exploit path in this guide — led by <strong>WebKit + UMTX2</strong> (1.00–5.50), <strong>WebKit + ReLapse</strong> (6.00–13.60), and <strong>WebKit + ElNino</strong> (14.00–14.42), plus optional <strong>Y2JB</strong> and <strong>Lua</strong> alternatives — works on <strong>all PS5 hardware revisions</strong> (Launch, Slim, Pro, Disc Edition, and Digital Edition). No Blu-ray disc drive or disc burner is required, so your firmware version is the only factor that determines which guide to follow.</p>
+
+<div class="callout warning"><div class="callout-title"><span aria-hidden="true">!</span> Pairing a Disc Drive on PS5 Slim / Pro</div>
+<p>Attaching a detachable Ultra HD disc drive to a PS5 Slim or PS5 Pro requires an online activation handshake with Sony's servers, which normally prompts a firmware update to the latest version. Do <strong>not</strong> update just to pair a drive if your console is already on an exploitable firmware.</p>
+</div>
+
+<h2 id="essential-safety-rules">Essential Safety Rules<a class="header-anchor" href="#essential-safety-rules" aria-label="Permalink to Essential Safety Rules">#</a></h2>
+<ul>
+  <li><strong>Never update casually:</strong> Check scene news before accepting any system software or game-disc update prompt.</li>
+  <li><strong>Block Sony's servers first:</strong> Use Nomadic DNS (<code>62.210.38.117</code>) for initial WebKit/setup, or switch to loopback <code>127.0.0.1</code> paired with <strong>nanoDNS</strong> inside Payload Manager once jailbroken.</li>
+  <li><strong>Keep <code>autoload.txt</code> minimal &amp; respect payload order:</strong> Keep only <code>pldmgr.elf</code> in <code>/data/ps5_autoloader/autoload.txt</code>, and let Payload Manager run <strong>nanoDNS</strong> → <strong>kstuff-ng</strong> → <strong>ShadowMount+</strong> with 1–3 second delays so kernel patches stabilize before storage mounts begin.</li>
+  <li><strong>Back up important saves:</strong> Keep copies of critical game saves before restoring any system backup or experimenting with homebrew.</li>
+</ul>
+
+<div class="callout tip"><div class="callout-title"><span aria-hidden="true">✓</span> No Piracy Support</div>
+<p>This guide documents console modification, homebrew tools, and legitimate backups of software you own. Always follow local laws regarding software and backups.</p>
+</div>
+
+<div class="callout continue"><div class="callout-title"><span aria-hidden="true">→</span> Continue</div><p>Continue to <a href="get-started.html">Get Started</a>.</p></div>
+
+        <nav class="page-nav" id="page-nav" aria-label="Guide steps"><a class="page-nav-link prev" href="index.html"><span class="page-nav-dir">← Previous</span><span class="page-nav-title">Home</span></a><a class="page-nav-link next" href="get-started.html"><span class="page-nav-dir">Next →</span><span class="page-nav-title">Get Started</span></a></nav>
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#how-the-ps5-exploit-autoloader-pipeline-works">How the PS5 Exploit &amp; Autoloader Pipeline Works</a></li><li><a class="toc-link depth-2" href="#semi-tethered-memory-vs-rest-mode">Semi-Tethered Memory vs. Rest Mode</a></li><li><a class="toc-link depth-2" href="#console-hardware-compatibility">Console Hardware Compatibility</a></li><li><a class="toc-link depth-2" href="#essential-safety-rules">Essential Safety Rules</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

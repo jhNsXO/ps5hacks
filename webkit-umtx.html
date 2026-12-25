@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 WebKit + UMTX2 Jailbreak Guide (1.00–5.50) &amp; WebKit Autoloader</title>
+  <meta name="description" content="Step-by-step PS5 jailbreak guide for firmware 1.00–5.50 using PSFree WebKit + UMTX2, Nomadic DNS, es7in1, and itsPLK/ps5-webkit-autoloader offline app.">
+  <meta name="keywords" content="PS5 WebKit UMTX2, PS5 1.00-5.50 jailbreak, PSFree PS5, ps5-webkit-autoloader, PS5 homebrew guide, es7in1, idlesauce UMTX2">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/webkit-umtx.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PS5 WebKit + UMTX2 Jailbreak Guide (1.00–5.50) &amp; WebKit Autoloader">
+  <meta property="og:description" content="Step-by-step PS5 jailbreak guide for firmware 1.00–5.50 using PSFree WebKit + UMTX2, Nomadic DNS, es7in1, and itsPLK/ps5-webkit-autoloader offline app.">
+  <meta property="og:url" content="https://ps5hacks.com/webkit-umtx.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PS5 WebKit + UMTX2 Jailbreak Guide (1.00–5.50) &amp; WebKit Autoloader">
+  <meta name="twitter:description" content="Step-by-step PS5 jailbreak guide for firmware 1.00–5.50 using PSFree WebKit + UMTX2, Nomadic DNS, es7in1, and itsPLK/ps5-webkit-autoloader offline app.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/webkit-umtx.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Exploit Paths","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"WebKit + UMTX","item":"https://ps5hacks.com/webkit-umtx.html"}]},{"@type":"HowTo","@id":"https://ps5hacks.com/webkit-umtx.html#howto","name":"PS5 WebKit + UMTX2 Jailbreak Guide (1.00–5.50) & WebKit Autoloader","description":"Step-by-step PS5 jailbreak guide for firmware 1.00–5.50 using PSFree WebKit + UMTX2, Nomadic DNS, es7in1, and itsPLK/ps5-webkit-autoloader offline app.","image":"https://ps5hacks.com/assets/og-card.png","url":"https://ps5hacks.com/webkit-umtx.html","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 WebKit UMTX2, PS5 1.00-5.50 jailbreak, PSFree PS5, ps5-webkit-autoloader, PS5 homebrew guide, es7in1, idlesauce UMTX2","step":[{"@type":"HowToStep","position":1,"name":"What You Need","url":"https://ps5hacks.com/webkit-umtx.html#what-you-need"},{"@type":"HowToStep","position":2,"name":"Section I - Opening the Hidden Browser via User's Guide","url":"https://ps5hacks.com/webkit-umtx.html#section-i-opening-the-hidden-browser-via-users-guide"},{"@type":"HowToStep","position":3,"name":"Section II - Triggering PSFree & UMTX2","url":"https://ps5hacks.com/webkit-umtx.html#section-ii-triggering-psfree-umtx2"},{"@type":"HowToStep","position":4,"name":"Section III - Installing ps5-webkit-autoloader (Offline Home Screen App · 3.00–5.50)","url":"https://ps5hacks.com/webkit-umtx.html#section-iii-installing-ps5-webkit-autoloader-offline-home-screen-app-300550"},{"@type":"HowToStep","position":5,"name":"Section IV - Launching PS5 Payload Manager","url":"https://ps5hacks.com/webkit-umtx.html#section-iv-launching-ps5-payload-manager"}]}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link" href="key-information.html"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link active" href="webkit-umtx.html" aria-current="page"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link" href="y2jb.html"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="core-payloads.html"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link" href="finalizing-setup.html"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="payload-manager.html"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link" href="rest-mode-maintenance.html"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link" href="troubleshooting.html"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="webkit-umtx.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Exploit Paths</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">WebKit + UMTX</span></nav><h1>WebKit + UMTX</h1>
+        
+<p><strong>WebKit (PSFree) + UMTX2</strong> (by <code>idlesauce</code>) paired with <strong><a href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener">itsPLK/ps5-webkit-autoloader</a></strong> is the go-to jailbreak method for PS5 consoles on firmware <strong>1.00 through 5.50</strong>. It runs entirely inside the built-in User's Guide / WebKit browser with no special app or game required.</p>
+
+<div class="callout info"><div class="callout-title"><span aria-hidden="true">i</span> Required Reading</div>
+<ul>
+  <li>Compatible Firmware: <strong>1.00 – 5.50</strong> (all PS5 models — Disc, Digital, Slim, Pro).</li>
+  <li>On <strong>6.00 – 13.60</strong>? Follow <a href="webkit-relapse.html">WebKit + ReLapse</a>. On <strong>14.00 – 14.42</strong>? Follow <a href="webkit-elnino.html">WebKit + ElNino</a>.</li>
+  <li>Complete <a href="blocking-updates.html">Blocking Updates</a> first before connecting to any network.</li>
+</ul>
+</div>
+
+<h2 id="what-you-need">What You Need<a class="header-anchor" href="#what-you-need" aria-label="Permalink to What You Need">#</a></h2>
+<ul>
+  <li>A PS5 on firmware <strong>1.00 – 5.50</strong></li>
+  <li>For <strong>itsPLK/ps5-webkit-autoloader</strong> (3.00–5.50 offline home screen app): latest release from <a href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener">itsPLK/ps5-webkit-autoloader</a> (or an optional pre-flashed ESP32 board)</li>
+  <li>For direct browser/User's Guide hosting (1.00–5.50): Nomadic DNS configured under <strong>Settings → Network → Advanced Settings</strong> — Primary <code>62.210.38.117</code>, Secondary <code>45.56.67.85</code> <em>(or <code>0.0.0.0</code>)</em></li>
+</ul>
+
+<h2 id="section-i-opening-the-hidden-browser-via-users-guide">Section I - Opening the Hidden Browser via User's Guide<a class="header-anchor" href="#section-i-opening-the-hidden-browser-via-users-guide" aria-label="Permalink to Section I - Opening the Hidden Browser via User&#x27;s Guide">#</a></h2>
+<ol>
+  <li>Set Manual DNS on your PS5 to <code>62.210.38.117</code> / <code>45.56.67.85</code> (or your PC's LAN IP if running <code>webkit-autoloader-host</code> in Section III).</li>
+  <li>Open <strong>Settings</strong> → <strong>User's Guide, Health and Safety, and Other Information</strong> → <strong>User's Guide</strong>.</li>
+  <li>The DNS redirect opens automatically instead of Sony's manual. If using Nomadic DNS, navigate to a trusted host menu such as <strong>es7in1</strong> (<code>es7in1.site</code> by EchoStretch) or the <strong>idlesauce UMTX2</strong> page.</li>
+</ol>
+
+<div class="callout tip"><div class="callout-title"><span aria-hidden="true">✓</span> Offline Caching &amp; Stability Habit</div>
+<p>On your first visit, wait for the host's offline cache progress bar to hit <strong>100%</strong>. Press <span class="ps-btn circle">○</span> to close the User's Guide, reopen it once to confirm it loads from cache, and on future cold boots always wait <strong>20–30 seconds</strong> on the home screen before launching.</p>
+</div>
+
+<h2 id="section-ii-triggering-psfree-umtx2">Section II - Triggering PSFree &amp; UMTX2<a class="header-anchor" href="#section-ii-triggering-psfree-umtx2" aria-label="Permalink to Section II - Triggering PSFree &amp; UMTX2">#</a></h2>
+<ol>
+  <li>Verify the host detects your exact firmware version (for example <code>4.03</code> or <code>5.50</code>).</li>
+  <li>Select <strong>UMTX2</strong> (or <strong>PSFree + UMTX2</strong>) from the host menu.</li>
+  <li>Wait while the WebKit + kernel exploit runs. If you see <em>"There is not enough free system memory"</em>, press <span class="ps-btn circle">○</span> to dismiss and retry — 1 to 3 memory prompts before success is normal.</li>
+</ol>
+
+<div class="callout warning"><div class="callout-title"><span aria-hidden="true">!</span> Do Not Panic on a Random Crash</div>
+<p>WebKit + UMTX2 relies on memory race conditions. If the PS5 freezes or shuts off abruptly, wait 10 seconds, power it back on (let storage repair finish if shown), wait 30 seconds on the home screen, and run the host again.</p>
+</div>
+
+<h2 id="section-iii-installing-ps5-webkit-autoloader-offline-home-screen-app-300550">Section III - Installing <code>ps5-webkit-autoloader</code> (Offline Home Screen App · 3.00–5.50)<a class="header-anchor" href="#section-iii-installing-ps5-webkit-autoloader-offline-home-screen-app-300550" aria-label="Permalink to Section III - Installing ps5-webkit-autoloader (Offline Home Screen App · 3.00–5.50)">#</a></h2>
+<p>To eliminate ongoing reliance on external DNS servers or an internet connection, install <a href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener">itsPLK/ps5-webkit-autoloader</a> as a permanent offline shortcut on your PS5 home screen:</p>
+<div class="tabs" id="tabs-webkit-umtx-install"><div class="tab-list" role="tablist"><button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fresh">Fresh Console (PC Host)</button><button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="jailbroken">Already Jailbroken (ELF Installer)</button></div><div class="tab-panel active" role="tabpanel" data-tab="fresh"><ol>
+  <li>Download <code>webkit-autoloader-host.py</code> (or the compiled <code>.exe</code>) from <a href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener">itsPLK/ps5-webkit-autoloader</a> Releases and run it on a PC on your local network.</li>
+  <li>Allow port <code>53</code> (DNS) and port <code>80</code> (HTTP) through your PC firewall on your private network when prompted.</li>
+  <li>On the PS5, set Manual <strong>Primary DNS</strong> to your PC's local IP address (Secondary DNS <code>0.0.0.0</code>).</li>
+  <li>Navigate to <strong>Settings → User's Guide, Health and Safety, and Other Information → User's Guide</strong>.</li>
+  <li>The local host caches all files automatically and creates the <strong>WebKit Autoloader</strong> app shortcut on your PS5 home screen.</li>
+  <li><strong>Reboot your PS5 once</strong>. From then on, launch the <strong>WebKit Autoloader</strong> app completely offline — no PC or external DNS needed.</li>
+</ol></div><div class="tab-panel" role="tabpanel" data-tab="jailbroken"><ol>
+  <li>Download <code>webkit-autoloader-installer_vX.Y.Z.elf</code> from <a href="https://github.com/itsPLK/ps5-webkit-autoloader" target="_blank" rel="noopener">itsPLK/ps5-webkit-autoloader</a> Releases.</li>
+  <li>Import and launch it directly inside <strong>PS5 Payload Manager</strong> (open it from your PS5 <strong>Media</strong> tab).</li>
+  <li>The installer automatically opens the browser, caches the autoloader files, creates the <strong>WebKit Autoloader</strong> shortcut on your home screen, and exits.</li>
+  <li><strong>Reboot your PS5 once</strong>, then launch the new <strong>WebKit Autoloader</strong> app straight from your home screen.</li>
+</ol></div></div>
+
+<h2 id="section-iv-launching-ps5-payload-manager">Section IV - Launching PS5 Payload Manager<a class="header-anchor" href="#section-iv-launching-ps5-payload-manager" aria-label="Permalink to Section IV - Launching PS5 Payload Manager">#</a></h2>
+<ol>
+  <li>If no <code>autoload.txt</code> is present, <strong>WebKit Autoloader</strong> automatically boots into <strong>PS5 Payload Manager</strong> on port <code>8084</code>.</li>
+  <li>For explicit config, create <code>/data/ps5_autoloader/autoload.txt</code> (or on the root of a USB drive as <code>ps5_autoloader/autoload.txt</code>) containing just <code>pldmgr.elf</code> — keep all payload order and delays inside Payload Manager's UI.</li>
+  <li>Switch to the <strong>Media</strong> tab on your PS5 and open <strong>PS5 Payload Manager</strong>.</li>
+</ol>
+
+<div class="callout continue"><div class="callout-title"><span aria-hidden="true">→</span> Continue</div><p>Continue to <a href="core-payloads.html">nanoDNS &amp; kstuff-ng</a>. Open PS5 Payload Manager from the PS5 Media tab and install your core payloads.</p></div>
+
+        <nav class="page-nav" id="page-nav" aria-label="Guide steps"><a class="page-nav-link prev" href="blocking-updates.html"><span class="page-nav-dir">← Previous</span><span class="page-nav-title">Blocking Updates</span></a><a class="page-nav-link next" href="core-payloads.html"><span class="page-nav-dir">Next →</span><span class="page-nav-title">nanoDNS &amp; kstuff-ng</span></a></nav>
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#what-you-need">What You Need</a></li><li><a class="toc-link depth-2" href="#section-i-opening-the-hidden-browser-via-users-guide">Section I - Opening the Hidden Browser via User&#x27;s Guide</a></li><li><a class="toc-link depth-2" href="#section-ii-triggering-psfree-umtx2">Section II - Triggering PSFree &amp; UMTX2</a></li><li><a class="toc-link depth-2" href="#section-iii-installing-ps5-webkit-autoloader-offline-home-screen-app-300550">Section III - Installing ps5-webkit-autoloader (Offline Home Screen App · 3.00–5.50)</a></li><li><a class="toc-link depth-2" href="#section-iv-launching-ps5-payload-manager">Section IV - Launching PS5 Payload Manager</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

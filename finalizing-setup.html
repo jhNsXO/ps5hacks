@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 FPKG &amp; File Setup — ShadowMount+ Backups &amp; BFpilot File Manager</title>
+  <meta name="description" content="Set up ShadowMount+ for auto-mounting PS5 FPKGs and game backups (/data/homebrew, /mnt/usb0) and BFpilot (port 5905, BFPL00001) for browser file management and SMB2/3.">
+  <meta name="keywords" content="PS5 ShadowMount+, ShadowMountPlus, PS5 FPKG, PS5 game backups, BFpilot, BFPL00001, PS5 file manager, PS5 SMB, PS5 homebrew">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/finalizing-setup.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PS5 FPKG &amp; File Setup — ShadowMount+ Backups &amp; BFpilot File Manager">
+  <meta property="og:description" content="Set up ShadowMount+ for auto-mounting PS5 FPKGs and game backups (/data/homebrew, /mnt/usb0) and BFpilot (port 5905, BFPL00001) for browser file management and SMB2/3.">
+  <meta property="og:url" content="https://ps5hacks.com/finalizing-setup.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PS5 FPKG &amp; File Setup — ShadowMount+ Backups &amp; BFpilot File Manager">
+  <meta name="twitter:description" content="Set up ShadowMount+ for auto-mounting PS5 FPKGs and game backups (/data/homebrew, /mnt/usb0) and BFpilot (port 5905, BFPL00001) for browser file management and SMB2/3.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/finalizing-setup.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Homebrew & Setup","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"ShadowMount+ & BFpilot","item":"https://ps5hacks.com/finalizing-setup.html"}]},{"@type":"HowTo","@id":"https://ps5hacks.com/finalizing-setup.html#howto","name":"PS5 FPKG & File Setup — ShadowMount+ Backups & BFpilot File Manager","description":"Set up ShadowMount+ for auto-mounting PS5 FPKGs and game backups (/data/homebrew, /mnt/usb0) and BFpilot (port 5905, BFPL00001) for browser file management and SMB2/3.","image":"https://ps5hacks.com/assets/og-card.png","url":"https://ps5hacks.com/finalizing-setup.html","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 ShadowMount+, ShadowMountPlus, PS5 FPKG, PS5 game backups, BFpilot, BFPL00001, PS5 file manager, PS5 SMB, PS5 homebrew","step":[{"@type":"HowToStep","position":1,"name":"Section I - Setting Up ShadowMount+","url":"https://ps5hacks.com/finalizing-setup.html#section-i-setting-up-shadowmount"},{"@type":"HowToStep","position":2,"name":"Section II - Setting Up BFpilot File Manager (Port 5905 )","url":"https://ps5hacks.com/finalizing-setup.html#section-ii-setting-up-bfpilot-file-manager-port-5905"},{"@type":"HowToStep","position":3,"name":"Section III - Final Verified Autoload Order & Home Screen Shortcut","url":"https://ps5hacks.com/finalizing-setup.html#section-iii-final-verified-autoload-order-home-screen-shortcut"},{"@type":"HowToStep","position":4,"name":"Section IV - Configuring Rest Mode","url":"https://ps5hacks.com/finalizing-setup.html#section-iv-configuring-rest-mode"}]}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link" href="key-information.html"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="webkit-umtx.html"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link" href="y2jb.html"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="core-payloads.html"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link active" href="finalizing-setup.html" aria-current="page"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="payload-manager.html"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link" href="rest-mode-maintenance.html"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link" href="troubleshooting.html"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="finalizing-setup.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Homebrew &amp; Setup</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">ShadowMount+ &amp; BFpilot</span></nav><h1>ShadowMount+ &amp; BFpilot</h1>
+        
+<p>With <strong>nanoDNS</strong> and <strong>kstuff-ng</strong> running inside <strong>PS5 Payload Manager</strong>, finish setting up your homebrew stack by adding <strong>ShadowMount+</strong> for automatic backup/FPKG mounting and <strong>BFpilot</strong> for browser-based file management.</p>
+
+<h2 id="section-i-setting-up-shadowmount">Section I - Setting Up ShadowMount+<a class="header-anchor" href="#section-i-setting-up-shadowmount" aria-label="Permalink to Section I - Setting Up ShadowMount+">#</a></h2>
+<p><strong>ShadowMount+</strong> (<a href="https://github.com/drakmor/ShadowMountPlus" target="_blank" rel="noopener">drakmor/ShadowMountPlus</a>) is a background auto-mounter payload and library manager that automatically detects, mounts, and exposes your game backups and converted FPKGs/folders from internal or external USB storage — supporting <strong>UFS</strong>, <strong>exFAT</strong>, <strong>PFS</strong>, and compressed PFS container formats (such as <code>.ffpkg</code> and <code>.ffpfs</code>).</p>
+
+<h3 id="default-folder-layout-one-level-deep">Default Folder Layout (One Level Deep)<a class="header-anchor" href="#default-folder-layout-one-level-deep" aria-label="Permalink to Default Folder Layout (One Level Deep)">#</a></h3>
+<p>ShadowMount+ scans <strong>one level deep</strong> inside each root directory for game folders (containing <code>eboot.bin</code>) or container images:</p>
+<div class="code-wrap"><div class="code-header"><span>path</span><button type="button" class="copy-btn">Copy</button></div><pre><code>/data/homebrew/PPSA12345/       # Internal storage (default)
+/mnt/usb0/homebrew/PPSA54321/   # External USB port 0 (default)
+/mnt/usb1/homebrew/PPSA67890/   # External USB port 1 (default)</code></pre></div>
+
+<h3 id="optional-custom-configini-scan-paths">Optional Custom <code>config.ini</code> Scan Paths<a class="header-anchor" href="#optional-custom-configini-scan-paths" aria-label="Permalink to Optional Custom config.ini Scan Paths">#</a></h3>
+<p>If you store backups in custom folders such as <code>/data/games</code>, add <code>scanpath=</code> lines to ShadowMount+'s <code>config.ini</code> (once any <code>scanpath</code> is set, ShadowMount+ scans only those listed directories):</p>
+<div class="code-wrap"><div class="code-header"><span>ini</span><button type="button" class="copy-btn">Copy</button></div><pre><code>scanpath=/data/homebrew
+scanpath=/data/games
+scanpath=/mnt/usb0/homebrew
+scanpath=/mnt/usb1/homebrew</code></pre></div>
+
+<ol>
+  <li>Open <strong>PS5 Payload Manager</strong> from your PS5 <strong>Media</strong> tab.</li>
+  <li>Install/update <strong>ShadowMount+</strong> directly from the built-in <strong>Repositories</strong> tab (<code>drakmor/ShadowMountPlus</code>).</li>
+  <li>Launch <strong>ShadowMount+</strong> once to confirm it initializes cleanly after <strong>kstuff-ng</strong>, and check its integrated Web UI to verify detected mounts and debug logs.</li>
+  <li>In the <strong>Autoload</strong> tab, place <strong>ShadowMount+</strong> <em>after</em> <strong>kstuff-ng</strong> with a <strong>2–3 second delay</strong> so signature patches are active before scanning starts.</li>
+</ol>
+
+<div class="callout info"><div class="callout-title"><span aria-hidden="true">i</span> Preparing Game Containers &amp; Backports</div>
+<p>If you need to convert your own dumped PS5/PS4 packages into ShadowMount+-compatible folder or container layouts (or apply version backports), check companion utilities documented in the <code>drakmor/ShadowMountPlus</code> repository. Standard native FPKGs can still be handled directly under <strong>kstuff-ng</strong> without ShadowMount+.</p>
+</div>
+
+<h2 id="section-ii-setting-up-bfpilot-file-manager-port-5905">Section II - Setting Up BFpilot File Manager (Port <code>5905</code>)<a class="header-anchor" href="#section-ii-setting-up-bfpilot-file-manager-port-5905" aria-label="Permalink to Section II - Setting Up BFpilot File Manager (Port 5905 )">#</a></h2>
+<p><strong>BFpilot</strong> (<a href="https://github.com/ItsBlurf/BFpilot" target="_blank" rel="noopener">ItsBlurf/BFpilot</a>, formerly BS5FileManager) is a lightweight, browser-based homebrew file manager for the PS5. It supports:</p>
+<ul>
+  <li>Copying, moving, renaming, deleting, uploading, and downloading files and folders with live speed and ETA indicators</li>
+  <li>Built-in archive extraction for <strong>ZIP</strong> (including AES-ZIP), <strong>RAR</strong>, and <strong>7z</strong> directly on the console</li>
+  <li><strong>SMB2/3</strong> network share connections, share browsing, and remote package handling</li>
+  <li>Home screen launcher tile (<code>BFPL00001</code>) for quick access on the TV</li>
+</ul>
+
+<ol>
+  <li>In <strong>PS5 Payload Manager</strong> (opened from your PS5 <strong>Media</strong> tab), install/update <strong>BFpilot</strong> from the built-in <strong>Repositories</strong> tab (<code>ItsBlurf/BFpilot</code>) — no PC needed.</li>
+  <li>Launch <strong>BFpilot</strong> from Payload Manager (optionally add it to your <strong>Autoload</strong> tab or keep it in Favorites).</li>
+  <li>Confirm the <strong>BFpilot</strong> launcher tile (<code>BFPL00001</code>) appears on your PS5 home screen, and open the Web UI directly on the PS5 (or optionally from another device on your LAN):</li>
+</ol>
+
+<div class="code-wrap"><div class="code-header"><span>url</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Directly on the PS5 (no PC needed):
+http://127.0.0.1:5905/
+
+# Optional, from a phone/PC on your LAN:
+http://192.168.1.50:5905/</code></pre></div>
+
+<p>Use <strong>BFpilot</strong> to edit <code>/data/nanodns/nanodns.ini</code>, check <code>/data/ps5_autoloader/autoload.txt</code>, swap Y2JB's <code>download0.dat</code>, or edit ShadowMount+ <code>config.ini</code> straight from your browser.</p>
+
+<h2 id="section-iii-final-verified-autoload-order-home-screen-shortcut">Section III - Final Verified Autoload Order &amp; Home Screen Shortcut<a class="header-anchor" href="#section-iii-final-verified-autoload-order-home-screen-shortcut" aria-label="Permalink to Section III - Final Verified Autoload Order &amp; Home Screen Shortcut">#</a></h2>
+<p>Verify your startup order inside <strong>PS5 Payload Manager → Autoload</strong> looks like this:</p>
+
+<div class="code-wrap">
+  <div class="code-header"><span>autoload order</span><button type="button" class="copy-btn">Copy</button></div>
+  <pre><code>1. nanoDNS         # On-console 127.0.0.1:53 DNS proxy &amp; update blocker
+   [Delay: 1-2s]
+2. kstuff-ng       # FPKG, FSELF, NPDRM &amp; Rest Mode kernel patches
+   [Delay: 2-3s]
+3. ShadowMount+    # Background backup &amp; FPKG auto-mounter
+4. BFpilot         # Optional on boot (Web UI port 5905 / tile BFPL00001)</code></pre>
+</div>
+
+<p><strong>PS5 Payload Manager</strong> already creates its own launcher entry in your PS5 <strong>Media</strong> tab, so you can reopen it anytime straight from your TV to tweak settings or update payloads.</p>
+
+<h2 id="section-iv-configuring-rest-mode">Section IV - Configuring Rest Mode<a class="header-anchor" href="#section-iv-configuring-rest-mode" aria-label="Permalink to Section IV - Configuring Rest Mode">#</a></h2>
+<p>Because <strong>kstuff-ng</strong> includes Rest Mode handling, keeping your PS5 in Rest Mode preserves your loaded stack between play sessions:</p>
+<ol>
+  <li>Go to <strong>Settings</strong> → <strong>System</strong> → <strong>Power Saving</strong> → <strong>Features Available in Rest Mode</strong>.</li>
+  <li>Enable <strong>Keep Application Suspended</strong>.</li>
+  <li>Keep <strong>Stay Connected to the Internet</strong> set to <strong>OFF</strong> unless you specifically need local LAN access behind a router WAN block.</li>
+  <li>When finished playing, choose <strong>Power</strong> → <strong>Enter Rest Mode</strong> instead of <em>Turn Off PS5</em>.</li>
+</ol>
+
+<div class="callout tip"><div class="callout-title"><span aria-hidden="true">✓</span> Setup Complete!</div>
+<p>Your modular PS5 homebrew environment is now ready — automated through your Autoloader and <strong>PS5 Payload Manager</strong>, protected by <strong>nanoDNS</strong>, patched by <strong>kstuff-ng</strong>, mounted by <strong>ShadowMount+</strong>, and managed with <strong>BFpilot</strong>.</p>
+</div>
+
+        <nav class="page-nav" id="page-nav" aria-label="Guide steps"><a class="page-nav-link prev" href="core-payloads.html"><span class="page-nav-dir">← Previous</span><span class="page-nav-title">nanoDNS &amp; kstuff-ng</span></a></nav>
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#section-i-setting-up-shadowmount">Section I - Setting Up ShadowMount+</a></li><li><a class="toc-link depth-3" href="#default-folder-layout-one-level-deep">Default Folder Layout (One Level Deep)</a></li><li><a class="toc-link depth-3" href="#optional-custom-configini-scan-paths">Optional Custom config.ini Scan Paths</a></li><li><a class="toc-link depth-2" href="#section-ii-setting-up-bfpilot-file-manager-port-5905">Section II - Setting Up BFpilot File Manager (Port 5905 )</a></li><li><a class="toc-link depth-2" href="#section-iii-final-verified-autoload-order-home-screen-shortcut">Section III - Final Verified Autoload Order &amp; Home Screen Shortcut</a></li><li><a class="toc-link depth-2" href="#section-iv-configuring-rest-mode">Section IV - Configuring Rest Mode</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

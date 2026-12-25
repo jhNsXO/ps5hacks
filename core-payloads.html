@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 Homebrew Enabler Setup — nanoDNS &amp; kstuff-ng (FPKG / FSELF)</title>
+  <meta name="description" content="Configure your modular PS5 HEN / homebrew enabler stack inside PS5 Payload Manager: nanoDNS (127.0.0.1 nanodns.ini), kstuff-ng for FPKG/FSELF, and exact autoload delays.">
+  <meta name="keywords" content="PS5 homebrew enabler, PS5 HEN, kstuff-ng, PS5 FPKG, PS5 FSELF, nanoDNS, nanodns.ini, PS5 Payload Manager, autoload order">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/core-payloads.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PS5 Homebrew Enabler Setup — nanoDNS &amp; kstuff-ng (FPKG / FSELF)">
+  <meta property="og:description" content="Configure your modular PS5 HEN / homebrew enabler stack inside PS5 Payload Manager: nanoDNS (127.0.0.1 nanodns.ini), kstuff-ng for FPKG/FSELF, and exact autoload delays.">
+  <meta property="og:url" content="https://ps5hacks.com/core-payloads.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PS5 Homebrew Enabler Setup — nanoDNS &amp; kstuff-ng (FPKG / FSELF)">
+  <meta name="twitter:description" content="Configure your modular PS5 HEN / homebrew enabler stack inside PS5 Payload Manager: nanoDNS (127.0.0.1 nanodns.ini), kstuff-ng for FPKG/FSELF, and exact autoload delays.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/core-payloads.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Homebrew & Setup","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"nanoDNS & kstuff-ng","item":"https://ps5hacks.com/core-payloads.html"}]},{"@type":"HowTo","@id":"https://ps5hacks.com/core-payloads.html#howto","name":"PS5 Homebrew Enabler Setup — nanoDNS & kstuff-ng (FPKG / FSELF)","description":"Configure your modular PS5 HEN / homebrew enabler stack inside PS5 Payload Manager: nanoDNS (127.0.0.1 nanodns.ini), kstuff-ng for FPKG/FSELF, and exact autoload delays.","image":"https://ps5hacks.com/assets/og-card.png","url":"https://ps5hacks.com/core-payloads.html","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 homebrew enabler, PS5 HEN, kstuff-ng, PS5 FPKG, PS5 FSELF, nanoDNS, nanodns.ini, PS5 Payload Manager, autoload order","step":[{"@type":"HowToStep","position":1,"name":"Section I - Opening PS5 Payload Manager (From the PS5 Media Tab)","url":"https://ps5hacks.com/core-payloads.html#section-i-opening-ps5-payload-manager-from-the-ps5-media-tab"},{"@type":"HowToStep","position":2,"name":"Section II - Adding & Configuring nanoDNS ( 127.0.0.1 )","url":"https://ps5hacks.com/core-payloads.html#section-ii-adding-configuring-nanodns-127001"},{"@type":"HowToStep","position":3,"name":"Section III - Adding & Starting kstuff-ng","url":"https://ps5hacks.com/core-payloads.html#section-iii-adding-starting-kstuff-ng"},{"@type":"HowToStep","position":4,"name":"Section IV - Exact Autoload Order & Delays","url":"https://ps5hacks.com/core-payloads.html#section-iv-exact-autoload-order-delays"}]}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link active" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link" href="key-information.html"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="webkit-umtx.html"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link" href="y2jb.html"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link active" href="core-payloads.html" aria-current="page"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link" href="finalizing-setup.html"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="payload-manager.html"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link" href="rest-mode-maintenance.html"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link" href="troubleshooting.html"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="core-payloads.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Homebrew &amp; Setup</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">nanoDNS &amp; kstuff-ng</span></nav><h1>nanoDNS &amp; kstuff-ng</h1>
+        
+<p>Once your Autoloader launches <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>), you configure and manage everything directly from a web browser — no manual <code>.elf</code> transfers from a PC required. This page sets up your two essential core payloads: <strong>nanoDNS</strong> and <strong>kstuff-ng</strong>.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Payload</th>
+        <th>Repository</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>nanoDNS</strong></td>
+        <td><a href="https://github.com/drakmor/nanoDNS" target="_blank" rel="noopener">drakmor/nanoDNS</a></td>
+        <td>Lightweight on-console DNS proxy server for local overrides and blocking Sony update servers.</td>
+      </tr>
+      <tr>
+        <td><strong>kstuff-ng</strong> <em>(1.00–13.60)</em></td>
+        <td><a href="https://github.com/EchoStretch/kstuff-ng" target="_blank" rel="noopener">EchoStretch/kstuff-ng</a></td>
+        <td>Original kernel &amp; shell patch payload (<code>kstuff.elf</code>) enabling FPKGs, FSELFs, NPDRM licenses, and Rest Mode handling.</td>
+      </tr>
+      <tr>
+        <td><strong>kstuff-ng-14.xx</strong> <em>(14.00–14.42)</em></td>
+        <td><a href="https://github.com/Fenix46/kstuff-ng-14.xx" target="_blank" rel="noopener">Fenix46/kstuff-ng-14.xx</a></td>
+        <td>Dedicated 14.xx port of <code>kstuff-ng</code> for ElNino consoles on firmware 14.00 – 14.42.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="section-i-opening-ps5-payload-manager-from-the-ps5-media-tab">Section I - Opening PS5 Payload Manager (From the PS5 Media Tab)<a class="header-anchor" href="#section-i-opening-ps5-payload-manager-from-the-ps5-media-tab" aria-label="Permalink to Section I - Opening PS5 Payload Manager (From the PS5 Media Tab)">#</a></h2>
+<ol>
+  <li>Once your Autoloader finishes running <code>pldmgr.elf</code>, return to the PS5 home screen.</li>
+  <li>Switch to the <strong>Media</strong> tab and open the <strong>PS5 Payload Manager</strong> entry.</li>
+  <li>You should see the <strong>PS5 Payload Manager</strong> dashboard with tabs for installed payloads, repositories, favorites, and autoload configuration.</li>
+</ol>
+
+<div class="callout info"><div class="callout-title"><span aria-hidden="true">i</span> No PC Needed</div>
+<p>PS5 Payload Manager creates its own entry in the PS5 <strong>Media</strong> tab and downloads, installs, updates, and launches payloads straight from its built-in <strong>Repositories</strong> tab — no PC or manual file transfers required. <em>(If you ever prefer a larger keyboard, you can optionally open <code>http://&lt;PS5_IP&gt;:8084</code> from a phone or PC on your LAN.)</em></p>
+</div>
+
+<h2 id="section-ii-adding-configuring-nanodns-127001">Section II - Adding &amp; Configuring nanoDNS (<code>127.0.0.1</code>)<a class="header-anchor" href="#section-ii-adding-configuring-nanodns-127001" aria-label="Permalink to Section II - Adding &amp; Configuring nanoDNS ( 127.0.0.1 )">#</a></h2>
+<p><strong>nanoDNS</strong> runs a lightweight DNS proxy server directly on the PS5, binding to port <code>53</code> on loopback (<code>127.0.0.1</code>). It blackholes Sony update and telemetry servers locally while forwarding safe non-Sony traffic to upstream public resolvers.</p>
+<ol>
+  <li>In <strong>PS5 Payload Manager</strong>, install/update <strong>nanoDNS</strong> (<code>drakmor/nanoDNS</code>) from the repository tab and launch it once.</li>
+  <li>On the first run, nanoDNS auto-creates its configuration file at <code>/data/nanodns/nanodns.ini</code>. You can inspect or edit it directly on the PS5 via <strong>BFpilot</strong> (<code>http://127.0.0.1:5905/</code> or the <code>BFPL00001</code> tile).</li>
+  <li>Set your PS5's manual network DNS settings to point to loopback so all queries pass through nanoDNS:
+    <ul>
+      <li><strong>Primary DNS:</strong> <code>127.0.0.1</code></li>
+      <li><strong>Secondary DNS:</strong> <code>0.0.0.0</code></li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="default-custom-datananodnsnanodnsini">Default &amp; Custom <code>/data/nanodns/nanodns.ini</code><a class="header-anchor" href="#default-custom-datananodnsnanodnsini" aria-label="Permalink to Default &amp; Custom /data/nanodns/nanodns.ini">#</a></h3>
+<div class="code-wrap"><div class="code-header"><span>ini</span><button type="button" class="copy-btn">Copy</button></div><pre><code>[general]
+log=/data/nanodns/nanodns.log
+debug=0
+quiet=0
+bind=127.0.0.1
+bind6=::1
+
+[upstream]
+server=1.1.1.1
+server=8.8.8.8
+server=77.88.88.8
+timeout_ms=1500
+
+[overrides]
+*.playstation.com=0.0.0.0
+*.playstation.com.*=0.0.0.0
+playstation.com=0.0.0.0
+*.playstation.net=0.0.0.0
+*.playstation.net.*=0.0.0.0
+*.psndl.net=0.0.0.0
+playstation.net=0.0.0.0
+psndl.net=0.0.0.0
+*.update.playstation.net=0.0.0.0
+*.sonyentertainmentnetwork.com=0.0.0.0</code></pre></div>
+
+<div class="callout tip"><div class="callout-title"><span aria-hidden="true">✓</span> Expected Behavior on Cold Boot</div>
+<p>With Primary DNS set to <code>127.0.0.1</code>, the PS5 cannot resolve external domains on a cold boot until <strong>nanoDNS</strong> starts. That is intentional — it guarantees Sony update servers can never be reached before your Autoloader runs.</p>
+</div>
+
+<h2 id="section-iii-adding-starting-kstuff-ng">Section III - Adding &amp; Starting kstuff-ng<a class="header-anchor" href="#section-iii-adding-starting-kstuff-ng" aria-label="Permalink to Section III - Adding &amp; Starting kstuff-ng">#</a></h2>
+<p><strong>kstuff-ng</strong> is the next-generation PS5 kernel and shell patch payload built on original work by <code>sleirsgoevy</code> and maintained by <code>EchoStretch</code> and contributors (including <code>Pharaoh2k</code>). It enables FPKGs, FSELFs, NPDRM license support, and improved Rest Mode handling. Pick the build matching your firmware:</p>
+<ol>
+  <li>In <strong>PS5 Payload Manager</strong>, install/update the right <code>kstuff-ng</code> build for your firmware:
+    <ul>
+      <li><strong>Firmware 1.00 – 13.60:</strong> use original <a href="https://github.com/EchoStretch/kstuff-ng" target="_blank" rel="noopener">EchoStretch/kstuff-ng</a>.</li>
+      <li><strong>Firmware 14.00 – 14.42:</strong> use <a href="https://github.com/Fenix46/kstuff-ng-14.xx" target="_blank" rel="noopener">Fenix46/kstuff-ng-14.xx</a>.</li>
+    </ul>
+  </li>
+  <li>Click to launch <strong>kstuff-ng</strong> and wait for the confirmation notification on your PS5 screen.</li>
+</ol>
+
+<div class="callout danger"><div class="callout-title"><span aria-hidden="true">×</span> Never Load Two kstuff Instances</div>
+<p>Only run <strong>one</strong> instance of <strong>kstuff-ng</strong> per boot session. Do <strong>not</strong> stack an older kstuff build alongside <code>kstuff-ng</code>, and do not re-launch it after waking from Rest Mode if it is already active.</p>
+</div>
+
+<h2 id="section-iv-exact-autoload-order-delays">Section IV - Exact Autoload Order &amp; Delays<a class="header-anchor" href="#section-iv-exact-autoload-order-delays" aria-label="Permalink to Section IV - Exact Autoload Order &amp; Delays">#</a></h2>
+<p>Inside <strong>PS5 Payload Manager → Autoload</strong>, use <strong>Autoload Delay</strong> (initial countdown before the list starts) and <strong>Add Delay</strong> (1–3 second pauses between payloads) so each background daemon initializes cleanly before the next runs:</p>
+
+<div class="code-wrap"><div class="code-header"><span>text</span><button type="button" class="copy-btn">Copy</button></div><pre><code># Recommended PS5 Payload Manager Autoload Sequence
+1. nanoDNS        # Starts local 127.0.0.1:53 update blocker first
+   [Delay: 1-2s]  # Let DNS socket bind cleanly
+2. kstuff-ng      # Applies FPKG, FSELF, NPDRM &amp; Rest Mode kernel patches
+   [Delay: 2-3s]  # Wait for kernel patches to stabilize
+3. ShadowMount+   # Auto-scans &amp; mounts /data/homebrew and /mnt/usb*
+4. BFpilot        # Optional at boot (or launch on demand from Favorites)</code></pre></div>
+
+<div class="callout warning"><div class="callout-title"><span aria-hidden="true">!</span> Critical Rule If Using elfldr</div>
+<p>If you ever add a network listener such as <code>elfldr</code> to an autoload sequence, <strong>always place it at the very end of the list</strong> (or add a delay immediately after it). Launching <code>elfldr</code> replaces the active payload listener on the fly, so payloads queued right behind it can fail to initialize.</p>
+</div>
+
+<div class="callout continue"><div class="callout-title"><span aria-hidden="true">→</span> Continue</div><p>Continue to <a href="finalizing-setup.html">ShadowMount+ &amp; BFpilot</a>. Add automatic backup mounting and browser-based file management to your stack.</p></div>
+
+        <nav class="page-nav" id="page-nav" aria-label="Guide steps"><a class="page-nav-link prev" href="blocking-updates.html"><span class="page-nav-dir">← Previous</span><span class="page-nav-title">Blocking Updates</span></a><a class="page-nav-link next" href="finalizing-setup.html"><span class="page-nav-dir">Next →</span><span class="page-nav-title">ShadowMount+ &amp; BFpilot</span></a></nav>
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#section-i-opening-ps5-payload-manager-from-the-ps5-media-tab">Section I - Opening PS5 Payload Manager (From the PS5 Media Tab)</a></li><li><a class="toc-link depth-2" href="#section-ii-adding-configuring-nanodns-127001">Section II - Adding &amp; Configuring nanoDNS ( 127.0.0.1 )</a></li><li><a class="toc-link depth-3" href="#default-custom-datananodnsnanodnsini">Default &amp; Custom /data/nanodns/nanodns.ini</a></li><li><a class="toc-link depth-2" href="#section-iii-adding-starting-kstuff-ng">Section III - Adding &amp; Starting kstuff-ng</a></li><li><a class="toc-link depth-2" href="#section-iv-exact-autoload-order-delays">Section IV - Exact Autoload Order &amp; Delays</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

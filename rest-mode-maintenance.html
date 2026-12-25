@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 Rest Mode &amp; Maintenance — Keep kstuff-ng &amp; Homebrew Active</title>
+  <meta name="description" content="Keep your PS5 jailbreak, kstuff-ng, nanoDNS, ShadowMount+, and BFpilot active through Rest Mode, handle clean reboots, and safely return to stock firmware.">
+  <meta name="keywords" content="PS5 rest mode jailbreak, PS5 kstuff-ng rest mode, PS5 homebrew maintenance, PS5 return to stock, ShadowMount+ USB exFAT">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0066cc">
+  <meta name="theme-color" content="#161a1f" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ps5hacks.com/rest-mode-maintenance.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PS5 Hacks Guide">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PS5 Rest Mode &amp; Maintenance — Keep kstuff-ng &amp; Homebrew Active">
+  <meta property="og:description" content="Keep your PS5 jailbreak, kstuff-ng, nanoDNS, ShadowMount+, and BFpilot active through Rest Mode, handle clean reboots, and safely return to stock firmware.">
+  <meta property="og:url" content="https://ps5hacks.com/rest-mode-maintenance.html">
+  <meta property="og:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PS5 Rest Mode &amp; Maintenance — Keep kstuff-ng &amp; Homebrew Active">
+  <meta name="twitter:description" content="Keep your PS5 jailbreak, kstuff-ng, nanoDNS, ShadowMount+, and BFpilot active through Rest Mode, handle clean reboots, and safely return to stock firmware.">
+  <meta name="twitter:image" content="https://ps5hacks.com/assets/og-card.png">
+  <meta name="twitter:image:alt" content="PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler &amp; FPKG Guide (1.00–14.42)">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://ps5hacks.com/rest-mode-maintenance.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ps5hacks.com/"},{"@type":"ListItem","position":2,"name":"Extras & Reference","item":"https://ps5hacks.com/site-navigation.html"},{"@type":"ListItem","position":3,"name":"Rest Mode & Maintenance","item":"https://ps5hacks.com/rest-mode-maintenance.html"}]},{"@type":"TechArticle","@id":"https://ps5hacks.com/rest-mode-maintenance.html#article","headline":"PS5 Rest Mode & Maintenance — Keep kstuff-ng & Homebrew Active","description":"Keep your PS5 jailbreak, kstuff-ng, nanoDNS, ShadowMount+, and BFpilot active through Rest Mode, handle clean reboots, and safely return to stock firmware.","url":"https://ps5hacks.com/rest-mode-maintenance.html","image":"https://ps5hacks.com/assets/og-card.png","inLanguage":"en","dateModified":"2026-12-25","keywords":"PS5 rest mode jailbreak, PS5 kstuff-ng rest mode, PS5 homebrew maintenance, PS5 return to stock, ShadowMount+ USB exFAT","author":{"@type":"Organization","name":"PS5 Hacks Guide"},"publisher":{"@type":"Organization","name":"PS5 Hacks Guide"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ps5hacks.com/rest-mode-maintenance.html"}}]}</script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ps5hacks-theme");
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="navbar">
+  <div class="nav-left">
+    <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12.5 7.5C13.6 11 13.8 18.5 13 24.5H10.5C9.5 18.5 9.8 12.2 11.1 7.5H12.5Z" fill="currentColor"/>
+  <path d="M19.5 7.5C18.4 11 18.2 18.5 19 24.5H21.5C22.5 18.5 22.2 12.2 20.9 7.5H19.5Z" fill="currentColor"/>
+  <rect x="14.7" y="9" width="2.6" height="15.5" rx="1.2" fill="currentColor" fill-opacity="0.82"/>
+</svg>
+      <span>PS5 Hacks Guide</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="get-started.html">Guide</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="nav-link" href="troubleshooting.html">Troubleshooting</a></li><li><a class="nav-link" href="glossary.html">Glossary</a></li><li><a class="nav-link" href="site-navigation.html">Site Nav</a></li><li><a class="nav-link" href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="search-trigger" class="search-trigger" aria-label="Search guide (Ctrl+K)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="search-text">Search</span>
+      <kbd class="search-kbd">Ctrl+K</kbd>
+    </button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+  <div class="page-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Guide sidebar">
+      <div class="sidebar-group"><h2 class="sidebar-group-title">Guide</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="index.html"><span>Home</span></a></li><li><a class="sidebar-link" href="key-information.html"><span>Key Information</span></a></li><li><a class="sidebar-link" href="get-started.html"><span>Get Started</span></a></li><li><a class="sidebar-link" href="blocking-updates.html"><span>Blocking Updates</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Exploit Paths</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="webkit-umtx.html"><span>WebKit + UMTX</span><span class="sidebar-sub">1.00–5.50</span></a></li><li><a class="sidebar-link" href="webkit-relapse.html"><span>WebKit + ReLapse</span><span class="sidebar-sub">6.00–13.60</span></a></li><li><a class="sidebar-link" href="webkit-elnino.html"><span>WebKit + ElNino</span><span class="sidebar-sub">14.00–14.42</span></a></li><li><a class="sidebar-link" href="y2jb.html"><span>Y2JB Autoloader (Alt)</span><span class="sidebar-sub">4.03–13.60</span></a></li><li><a class="sidebar-link" href="lua-exploit.html"><span>Lua Autoloader (Alt)</span><span class="sidebar-sub">2.00–12.70+</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Homebrew &amp; Setup</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="core-payloads.html"><span>nanoDNS &amp; kstuff-ng</span></a></li><li><a class="sidebar-link" href="finalizing-setup.html"><span>ShadowMount+ &amp; BFpilot</span></a></li></ul></div><div class="sidebar-group"><h2 class="sidebar-group-title">Extras &amp; Reference</h2><ul class="sidebar-list"><li><a class="sidebar-link" href="payload-manager.html"><span>PS5 Payload Manager</span></a></li><li><a class="sidebar-link active" href="rest-mode-maintenance.html" aria-current="page"><span>Rest Mode &amp; Maintenance</span></a></li><li><a class="sidebar-link" href="faq.html"><span>FAQ</span></a></li><li><a class="sidebar-link" href="troubleshooting.html"><span>Troubleshooting</span></a></li><li><a class="sidebar-link" href="glossary.html"><span>Glossary</span></a></li><li><a class="sidebar-link" href="site-navigation.html"><span>Site Navigation</span></a></li><li><a class="sidebar-link" href="credits.html"><span>Credits</span></a></li></ul></div>
+    </aside>
+    <div class="main-wrapper">
+      <main id="main-content" class="content" data-page="rest-mode-maintenance.html">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><a href="site-navigation.html">Extras &amp; Reference</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Rest Mode &amp; Maintenance</span></nav><h1>Rest Mode &amp; Maintenance</h1>
+        
+<p>Because the PS5 jailbreak is volatile (RAM-only), good Rest Mode and reboot habits keep your <strong>kstuff-ng</strong>, <strong>nanoDNS</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong> setup smooth and reliable.</p>
+
+<h2 id="keeping-your-stack-alive-with-rest-mode">Keeping Your Stack Alive with Rest Mode<a class="header-anchor" href="#keeping-your-stack-alive-with-rest-mode" aria-label="Permalink to Keeping Your Stack Alive with Rest Mode">#</a></h2>
+<ol>
+  <li>Close heavy games cleanly before entering Rest Mode (press <span class="ps-btn rect">PS</span> → highlight app → <span class="ps-btn rect">OPTIONS</span> → <strong>Close Game</strong>) if you experience wake-up instability.</li>
+  <li>In <strong>Settings</strong> → <strong>System</strong> → <strong>Power Saving</strong> → <strong>Features Available in Rest Mode</strong>, keep <strong>Keep Application Suspended</strong> enabled and <strong>Stay Connected to the Internet</strong> disabled.</li>
+  <li>Press <span class="ps-btn rect">PS</span> → <strong>Power</strong> → <strong>Enter Rest Mode</strong>.</li>
+  <li>When waking back up, <strong>kstuff-ng</strong> handles the transition so your mounted titles and payload services remain ready.</li>
+</ol>
+
+<div class="callout warning"><div class="callout-title"><span aria-hidden="true">!</span> Do Not Re-Run the Autoloader After Waking!</div>
+<p>If your payloads survived Rest Mode, do <strong>not</strong> launch your WebKit Autoloader, ElNino (<code>ELNA00001</code>), Y2JB, or Lua autoloader a second time. Double-initializing <strong>kstuff-ng</strong> or other kernel patches will freeze or panic the console.</p>
+</div>
+
+<h2 id="clean-reboot-after-a-power-loss-or-freeze">Clean Reboot After a Power Loss or Freeze<a class="header-anchor" href="#clean-reboot-after-a-power-loss-or-freeze" aria-label="Permalink to Clean Reboot After a Power Loss or Freeze">#</a></h2>
+<ol>
+  <li>If the console shut down unexpectedly, wait 10–15 seconds before pressing the power button.</li>
+  <li>Allow the PS5 to complete its <em>Repairing Console Storage</em> check without interrupting power.</li>
+  <li>Let the console sit idle on the home screen for 20–30 seconds before triggering your Autoloader again.</li>
+</ol>
+
+<h2 id="usb-storage-hygiene-shadowmount-bfpilot">USB Storage Hygiene (ShadowMount+ &amp; BFpilot)<a class="header-anchor" href="#usb-storage-hygiene-shadowmount-bfpilot" aria-label="Permalink to USB Storage Hygiene (ShadowMount+ &amp; BFpilot)">#</a></h2>
+<ul>
+  <li>Use <strong>exFAT</strong> with an <strong>MBR</strong> partition scheme for flash drives and external SSDs holding backups or Lua saves.</li>
+  <li>Avoid unplugging external USB drives while <strong>ShadowMount+</strong> has a title mounted or while <strong>BFpilot</strong> is copying/extracting archives.</li>
+  <li>Use <strong>BFpilot</strong>'s progress/ETA view to wait until large transfers or ZIP/RAR/7z extractions finish before putting the PS5 into Rest Mode.</li>
+</ul>
+
+<h2 id="returning-to-stock-firmware">Returning to Stock Firmware<a class="header-anchor" href="#returning-to-stock-firmware" aria-label="Permalink to Returning to Stock Firmware">#</a></h2>
+<p>Because no permanent CFW is written to internal flash, returning to normal stock behavior is simple:</p>
+<ol>
+  <li>Perform a full <strong>Restart</strong> or <strong>Turn Off PS5</strong> (not Rest Mode) to clear all payloads from memory.</li>
+  <li>Remove any home screen launcher tiles (such as <strong>BFpilot</strong> <code>BFPL00001</code> or <strong>PS5 Payload Manager</strong>) if desired.</li>
+  <li>If you plan to connect to PSN or sell the console, perform a full <strong>Reset PS5</strong> under <strong>Settings</strong> → <strong>System</strong> → <strong>System Software</strong> → <strong>Reset Options</strong> after backing up anything you care about.</li>
+</ol>
+
+        
+        <footer class="doc-footer">
+          <span>Independent community-style PS5 homebrew guide · Last updated December 2026</span>
+          <span>See <a href="credits.html">Credits</a></span>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link depth-2" href="#keeping-your-stack-alive-with-rest-mode">Keeping Your Stack Alive with Rest Mode</a></li><li><a class="toc-link depth-2" href="#clean-reboot-after-a-power-loss-or-freeze">Clean Reboot After a Power Loss or Freeze</a></li><li><a class="toc-link depth-2" href="#usb-storage-hygiene-shadowmount-bfpilot">USB Storage Hygiene (ShadowMount+ &amp; BFpilot)</a></li><li><a class="toc-link depth-2" href="#returning-to-stock-firmware">Returning to Stock Firmware</a></li></ul></aside>
+    </div>
+  </div>
+
+  <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search PS5 Hacks Guide">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Search guides, exploits, firmware, errors…" autocomplete="off">
+        <button type="button" id="search-esc" class="search-esc">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/search-index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
