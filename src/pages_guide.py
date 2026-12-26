@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.layout import HERO_EMBLEM_SVG, callout, continue_box, path_card, ps_btn
+from src.layout import HERO_EMBLEM_SVG, affiliate_link, callout, continue_box, path_card, ps_btn
 
 
 def _page_index() -> dict:
@@ -64,6 +64,13 @@ def _page_index() -> dict:
 
 <h2>What does this guide install?</h2>
 <p>This guide walks you through blocking official firmware updates, setting up the right <strong>Autoloader</strong> for your firmware and console model, configuring <strong>PS5 Payload Manager</strong> with an <code>autoload.txt</code> startup list, enabling <strong>nanoDNS</strong> and <strong>kstuff-ng</strong>, and deploying <strong>ShadowMount+</strong> and <strong>BFpilot</strong>.</p>
+
+<h2>Optional Hardware &amp; Recommended Gear</h2>
+<p>All WebKit guides run with zero extra hardware, but dedicated storage and networking gear makes daily use faster and safer (see <a href="recommended-gear.html">Recommended Gear</a> for full notes):</p>
+<ul>
+  <li><strong>Storage:</strong> {affiliate_link("nvme", "Internal PS5 M.2 NVMe SSD")} (pair bare drives with a {affiliate_link("heatsink", "PS5 M.2 heatsink")}) for expanding console storage, {affiliate_link("ssd", "external USB SSD")} for ShadowMount+ backups, and an exFAT {affiliate_link("usb", "USB flash drive")} for saves/Lua/Y2JB.</li>
+  <li><strong>Networking &amp; Hosting:</strong> {affiliate_link("esp", "ESP32 board")} for offline WebKit hosting, {affiliate_link("rpi", "Raspberry Pi")} for 24/7 Pi-hole DNS blocking, and a {affiliate_link("cat6", "Cat6 Ethernet cable")} for fast BFpilot/SMB transfers.</li>
+</ul>
 
 <h2>What do I need to know before starting?</h2>
 {callout("danger", "Critical Warnings", '''
@@ -130,7 +137,7 @@ def _page_key_information() -> dict:
   <li><strong>Never update casually:</strong> Check scene news before accepting any system software or game-disc update prompt.</li>
   <li><strong>Block Sony's servers first:</strong> Use Nomadic DNS (<code>62.210.38.117</code>) for initial WebKit/setup, or switch to loopback <code>127.0.0.1</code> paired with <strong>nanoDNS</strong> inside Payload Manager once jailbroken.</li>
   <li><strong>Keep <code>autoload.txt</code> minimal &amp; respect payload order:</strong> Keep only <code>pldmgr.elf</code> in <code>/data/ps5_autoloader/autoload.txt</code>, and let Payload Manager run <strong>nanoDNS</strong> → <strong>ShadowMount+</strong> → <strong>kstuff-ng</strong> with 1–3 second delays.</li>
-  <li><strong>Back up important saves:</strong> Keep copies of critical game saves before restoring any system backup or experimenting with homebrew.</li>
+  <li><strong>Back up important saves:</strong> Keep copies of critical game saves on a {affiliate_link("usb", "USB flash drive")} before restoring any system backup or experimenting with homebrew.</li>
 </ul>
 
 {callout("tip", "No Piracy Support", '''
@@ -253,6 +260,10 @@ def _page_get_started() -> dict:
 <p>Every supported exploit path in this guide launches <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>) automatically via <code>autoload.txt</code>. Once installed, you manage <strong>nanoDNS</strong>, <strong>kstuff-ng</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong> from a single browser dashboard on port <code>8084</code>.</p>
 ''')}
 
+{callout("info", "Optional Hardware Checklist", f'''
+<p>No special hardware is required for WebKit exploits. If you want extra storage or offline networking gear, see <a href="recommended-gear.html">Recommended Gear</a> — including an {affiliate_link("nvme", "internal M.2 NVMe SSD")}, {affiliate_link("ssd", "external USB SSD")}, {affiliate_link("usb", "USB flash drive")}, {affiliate_link("esp", "ESP32 board")}, {affiliate_link("rpi", "Raspberry Pi")}, and {affiliate_link("cat6", "Cat6 Ethernet cable")}.</p>
+''')}
+
 {continue_box("blocking-updates.html", "Blocking Updates", "Do this before connecting your PS5 to any network or exploit host.")}
 """
     return {
@@ -354,7 +365,7 @@ def _page_blocking_updates() -> dict:
 ''')}
 
 <h3>Domains to Block (Self-Hosted DNS / Router Rules)</h3>
-<p>If you maintain your own router firewall, Pi-hole, or AdGuard Home blocklist, block or sinkhole the following Sony update domains (use wildcard blocking where supported):</p>
+<p>If you maintain your own router firewall, Pi-hole (for example on a {affiliate_link("rpi", "Raspberry Pi")}), or AdGuard Home blocklist, block or sinkhole the following Sony update domains (use wildcard blocking where supported):</p>
 
 <div class="code-wrap">
   <div class="code-header"><span>blocklist</span><button type="button" class="copy-btn">Copy</button></div>
@@ -373,8 +384,8 @@ fus01.ps5.update.playstation.net</code></pre>
   <li>If your console displays <em>Cannot connect to the server</em> when checking for system software updates, your block is working properly.</li>
 </ol>
 
-{callout("warning", "Router Firewall Best Practice", '''
-<p>Even with DNS blocking and <strong>nanoDNS</strong>, the safest setup for an exploited PS5 is a router rule blocking all outbound WAN traffic for the PS5's static IP address while keeping LAN traffic open for <strong>PS5 Payload Manager</strong> (port <code>8084</code>), <strong>BFpilot</strong>, and SMB shares.</p>
+{callout("warning", "Router Firewall Best Practice", f'''
+<p>Even with DNS blocking and <strong>nanoDNS</strong>, the safest setup for an exploited PS5 is a router rule blocking all outbound WAN traffic for the PS5's static IP address while keeping wired {affiliate_link("cat6", "Cat6 Ethernet")} LAN traffic open for <strong>PS5 Payload Manager</strong> (port <code>8084</code>), <strong>BFpilot</strong>, and SMB shares.</p>
 ''')}
 
 <h2>Continue to Your Exploit Path</h2>

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.layout import NAV_GROUPS, callout, code_block, faq_item, obf_email, ps_btn
+from src.layout import NAV_GROUPS, affiliate_link, callout, code_block, faq_item, gear_card, obf_email, ps_btn
 
 
 def _page_payload_manager() -> dict:
@@ -67,7 +67,7 @@ def _page_payload_manager() -> dict:
 <ol>
   <li><code>/mnt/usb[0-7]/ps5_autoloader_&lt;app&gt;/autoload.txt</code> <em>(app-specific USB)</em></li>
   <li><code>/data/ps5_autoloader_&lt;app&gt;/autoload.txt</code> <em>(app-specific internal)</em></li>
-  <li><code>/mnt/usb[0-7]/ps5_autoloader/autoload.txt</code> <em>(generic USB)</em></li>
+  <li><code>/mnt/usb[0-7]/ps5_autoloader/autoload.txt</code> <em>(generic {affiliate_link("usb", "USB drive")})</em></li>
   <li><code>/data/ps5_autoloader/autoload.txt</code> <em>(generic internal — recommended)</em></li>
 </ol>
 <p>If no <code>autoload.txt</code> file is found, the autoloader automatically falls back to launching the built-in <strong>PS5 Payload Manager</strong> UI.</p>
@@ -133,7 +133,7 @@ def _page_rest_mode() -> dict:
 
 <h2>USB Storage Hygiene (ShadowMount+ &amp; BFpilot)</h2>
 <ul>
-  <li>Use <strong>exFAT</strong> with an <strong>MBR</strong> partition scheme for flash drives and external SSDs holding backups or Lua saves.</li>
+  <li>Use <strong>exFAT</strong> with an <strong>MBR</strong> partition scheme for {affiliate_link("usb", "USB flash drives")} and {affiliate_link("ssd", "external SSDs")} holding backups or Lua saves.</li>
   <li>Avoid unplugging external USB drives while <strong>ShadowMount+</strong> has a title mounted or while <strong>BFpilot</strong> is copying/extracting archives.</li>
   <li>Use <strong>BFpilot</strong>'s progress/ETA view to wait until large transfers or ZIP/RAR/7z extractions finish before putting the PS5 into Rest Mode.</li>
 </ul>
@@ -235,7 +235,7 @@ def _page_emulators() -> dict:
 <h2>Running &amp; Managing Emulators on PS5</h2>
 <ul>
   <li>Ensure your exploit and <strong>kstuff-ng</strong> stack is active before launching homebrew emulators (see <a href="core-payloads.html">nanoDNS &amp; kstuff-ng</a>).</li>
-  <li>Transfer your own legally dumped backups and BIOS files using <strong>BFpilot</strong> (port <code>5905</code> / SMB2/3) or an <strong>exFAT</strong> (MBR) USB drive. Check each repository's README for exact folder paths, firmware support, and release format (<code>.pkg</code> or homebrew folder for <strong>ShadowMount+</strong>).</li>
+  <li>Transfer your own legally dumped backups and BIOS files using <strong>BFpilot</strong> (port <code>5905</code> / SMB2/3) or an <strong>exFAT</strong> (MBR) {affiliate_link("usb", "USB flash drive")}. Check each repository's README for exact folder paths, firmware support, and release format (<code>.pkg</code> or homebrew folder for <strong>ShadowMount+</strong>).</li>
   <li>Experimental and high-end emulators (such as PS3, Xbox 360, or Switch) are under active development — check each GitHub repository's compatibility notes and release page before expecting full-speed gameplay.</li>
 </ul>
 """
@@ -245,6 +245,49 @@ def _page_emulators() -> dict:
         "seo_title": "PS5 Emulators — RetroArch, PS1, PS2, PS3, Xbox & Nintendo Homebrew",
         "description": "Curated list of native PlayStation 5 homebrew emulators (one per system) with GitHub links: RetroArch PS5, PSSwanStation, PS5SX2, KB-RPCS3, OGBox, PS5X360, Porpoise, and Nightshade.",
         "keywords": ["PS5 emulators", "PS5 RetroArch", "PS5 PS2 emulator", "PS5SX2", "PSSwanStation", "KB-RPCS3", "OGBox", "PS5X360", "Porpoise PS5", "Nightshade PS5", "PS5 homebrew"],
+        "schema_type": "TechArticle",
+        "priority": 0.8,
+        "section_label": "Extras & Reference",
+        "is_home": False,
+        "show_updated": True,
+        "body": body,
+    }
+
+
+def _page_recommended_gear() -> dict:
+    body = f"""
+<p>All WebKit-based PS5 guides work with zero extra hardware. If you want faster transfers, expanded storage, offline WebKit hosting, or always-on DNS update blocking, these optional accessories fit directly into the workflows on this site.</p>
+
+{callout("info", "Affiliate Disclosure", "<p><strong>As an Amazon Associate I earn from qualifying purchases.</strong> Product links below point to Amazon at no extra cost to you and help support this site without banner ads.</p>")}
+
+<h2>Storage &amp; Backups</h2>
+<div class="card-grid">
+  {gear_card("nvme", "Internal PS5 M.2 NVMe SSD", "Internal Storage", "blue", "Expands your PS5 internal storage at full PCIe Gen4 speed for installed games, homebrew, and large ShadowMount+ libraries under /data/homebrew.")}
+  {gear_card("heatsink", "PS5 M.2 NVMe Heatsink", "Thermal Cooling", "amber", "Low-profile PS5-compatible heatsink for bare M.2 NVMe SSDs to keep temperatures safe inside the PS5 expansion bay.")}
+  {gear_card("ssd", "External USB SSD", "ShadowMount+", "green", "Fast external exFAT storage for mounting game backups, .ffpkg / .ffpfs containers, and large ROM libraries via ShadowMount+ without filling internal flash.")}
+  {gear_card("usb", "USB Flash Drive", "Y2JB / Lua / Saves", "green", "Handy exFAT/FAT32 (MBR) thumb drive for Y2JB system backups, Lua modified saves, manual autoload.txt files, emulator BIOS dumps, and personal save backups.")}
+</div>
+
+<h2>Networking &amp; Offline Hosting</h2>
+<div class="card-grid">
+  {gear_card("esp", "ESP32 Development Board", "Offline WebKit", "blue", "Optional standalone microcontroller for self-hosting WebKit Autoloader (UMTX2 / ReLapse) completely offline without needing a PC or external DNS.")}
+  {gear_card("rpi", "Raspberry Pi", "Pi-hole / AdGuard", "green", "Runs 24/7 network-level DNS update blocking via Pi-hole or AdGuard Home so Sony update servers stay sinkholed even if your ISP hijacks public DNS.")}
+  {gear_card("cat6", "Cat6 Ethernet Cable", "Fast LAN / SMB", "blue", "Wired gigabit LAN link for faster, drop-free BFpilot web uploads, SMB2/3 NAS transfers, and reliable PS5 Payload Manager access.")}
+</div>
+
+<h2>Quick Setup Notes</h2>
+<ul>
+  <li>Format external USB SSDs and USB flash drives as <strong>exFAT</strong> with an <strong>MBR</strong> partition table (not NTFS or GPT).</li>
+  <li>Confirm internal M.2 NVMe drives include a {affiliate_link("heatsink", "compatible heatsink")} before installing into the PS5 expansion slot.</li>
+  <li>Pair a wired Cat6 connection with a static LAN IP and router WAN block for maximum update safety.</li>
+</ul>
+"""
+    return {
+        "slug": "recommended-gear.html",
+        "title": "Recommended Gear",
+        "seo_title": "Recommended PS5 Homebrew Gear — SSDs, USB Drives, ESP32 & Pi-hole",
+        "description": "Optional recommended hardware for PlayStation 5 jailbreak and homebrew setups: internal M.2 NVMe SSD, external USB SSD, exFAT USB flash drive, ESP32 board, Raspberry Pi, and Cat6 Ethernet cable.",
+        "keywords": ["PS5 homebrew gear", "PS5 external SSD ShadowMount+", "PS5 M.2 NVMe SSD", "PS5 USB exFAT", "PS5 ESP32 WebKit", "PS5 Pi-hole Raspberry Pi", "PS5 Cat6 Ethernet"],
         "schema_type": "TechArticle",
         "priority": 0.8,
         "section_label": "Extras & Reference",
@@ -274,11 +317,11 @@ def _page_faq() -> dict:
         ),
         faq_item(
             "What is the best PS5 DNS to block system updates?",
-            "<p>For daily offline use after installing a WebKit or ElNino Autoloader, loopback <strong>Primary DNS <code>127.0.0.1</code> / Secondary <code>0.0.0.0</code></strong> paired with <strong>nanoDNS</strong> is the safest choice because blocking runs locally on-console. For one-time User's Guide redirects, use <strong>Nomadic DNS</strong> (<code>62.210.38.117</code> / <code>45.56.67.85</code>) on 1.00–5.50 or <strong>ElNino DNS</strong> (<code>151.80.59.238</code> / <code>45.56.67.85</code>) on 14.00–14.42. See <a href='blocking-updates.html'>Blocking Updates</a> for full steps.</p>",
+            f"<p>For daily offline use after installing a WebKit or ElNino Autoloader, loopback <strong>Primary DNS <code>127.0.0.1</code> / Secondary <code>0.0.0.0</code></strong> paired with <strong>nanoDNS</strong> is the safest choice because blocking runs locally on-console. For one-time User's Guide redirects, use <strong>Nomadic DNS</strong> (<code>62.210.38.117</code> / <code>45.56.67.85</code>) on 1.00–5.50 or <strong>ElNino DNS</strong> (<code>151.80.59.238</code> / <code>45.56.67.85</code>) on 14.00–14.42. See <a href='blocking-updates.html'>Blocking Updates</a> for full steps. For permanent network-level blocking, you can also run Pi-hole or AdGuard Home on a {affiliate_link('rpi', 'Raspberry Pi')}.</p>",
         ),
         faq_item(
             "How do PS5 FPKGs and ShadowMount+ backups work?",
-            "<p><strong>kstuff-ng</strong> enables fake-signed executables (FSELFs) and FPKGs in memory, while <strong>ShadowMount+</strong> scans <code>/data/homebrew/</code> and <code>/mnt/usb0/homebrew/</code> (or <code>/mnt/usb1/homebrew/</code>) one level deep to auto-mount legitimate game backups and container formats (UFS, exFAT, PFS, <code>.ffpkg</code>, <code>.ffpfs</code>). Always load <strong>ShadowMount+</strong> <em>before</em> <strong>kstuff-ng</strong> with a 2–3 second delay in PS5 Payload Manager's Autoload tab.</p>",
+            f"<p><strong>kstuff-ng</strong> enables fake-signed executables (FSELFs) and FPKGs in memory, while <strong>ShadowMount+</strong> scans <code>/data/homebrew/</code> and <code>/mnt/usb0/homebrew/</code> (or <code>/mnt/usb1/homebrew/</code>) one level deep to auto-mount legitimate game backups from internal storage (including an {affiliate_link('nvme', 'internal M.2 NVMe SSD')}) or an {affiliate_link('ssd', 'external USB SSD')} and container formats (UFS, exFAT, PFS, <code>.ffpkg</code>, <code>.ffpfs</code>). Always load <strong>ShadowMount+</strong> <em>before</em> <strong>kstuff-ng</strong> with a 2–3 second delay in PS5 Payload Manager's Autoload tab.</p>",
         ),
         faq_item(
             "Which exploit should I use — WebKit, ElNino, Y2JB, or Lua?",
@@ -306,7 +349,7 @@ def _page_faq() -> dict:
         ),
         faq_item(
             "Does restoring a Y2JB system backup erase my PS5 data?",
-            "<p><strong>Yes.</strong> Using <strong>Settings → System → System Software → Backup and Restore → Restore PS5</strong> overwrites current console user data and accounts. Back up any personal saves first, or use Path B (<code>download0.dat</code> update only) if you already have the compatible YouTube app installed.</p>",
+            f"<p><strong>Yes.</strong> Using <strong>Settings → System → System Software → Backup and Restore → Restore PS5</strong> overwrites current console user data and accounts. Back up any personal saves to a {affiliate_link('usb', 'USB flash drive')} first, or use Path B (<code>download0.dat</code> update only) if you already have the compatible YouTube app installed.</p>",
         ),
         faq_item(
             "Will I get banned from PlayStation Network (PSN)?",
@@ -360,7 +403,7 @@ def _page_troubleshooting() -> dict:
 <h3><code>autoload.txt</code> finishes without launching <code>pldmgr.elf</code></h3>
 <ul>
   <li>Verify the filename is spelled exactly <code>pldmgr.elf</code> and matches the path listed in your <code>autoload.txt</code>.</li>
-  <li>Check that the USB drive (for Lua USB layouts) is formatted <strong>exFAT</strong> or <strong>FAT32</strong> with an <strong>MBR</strong> partition table (not GPT).</li>
+  <li>Check that the {affiliate_link("usb", "USB flash drive")} (for Lua USB layouts) is formatted <strong>exFAT</strong> or <strong>FAT32</strong> with an <strong>MBR</strong> partition table (not GPT).</li>
   <li>Re-check the exact directory hierarchy required by your specific autoloader repo (<code>ps5-y2jb-autoloader</code> or <code>ps5-lua-autoloader</code>).</li>
 </ul>
 
@@ -429,7 +472,7 @@ def _page_troubleshooting() -> dict:
 <h3>Nomadic DNS (<code>62.210.38.117</code>) still reaches Sony or opens the official User's Guide</h3>
 <ul>
   <li>Your ISP may be using <strong>transparent DNS hijacking</strong> (forcing port <code>53</code> traffic through its own servers), or the public DNS server may be temporarily down.</li>
-  <li>Disconnect from the internet immediately and switch to <strong><code>127.0.0.1</code> / <code>0.0.0.0</code> with nanoDNS</strong> or block Sony's domains directly in your router firewall.</li>
+  <li>Disconnect from the internet immediately and switch to <strong><code>127.0.0.1</code> / <code>0.0.0.0</code> with nanoDNS</strong> or block Sony's domains directly in your router firewall (or via Pi-hole on a {affiliate_link("rpi", "Raspberry Pi")}).</li>
 </ul>
 
 <h3>PS5 says "No Internet" on cold boot after setting DNS to <code>127.0.0.1</code></h3>
@@ -467,7 +510,7 @@ def _page_troubleshooting() -> dict:
   <li>Verify <strong>ShadowMount+</strong> loaded <em>before</em> <strong>kstuff-ng</strong> (with a 2–3s delay) in Payload Manager's Autoload tab.</li>
   <li>Keep folders <strong>one level deep</strong> (e.g. <code>/data/homebrew/PPSA12345/</code> or <code>/mnt/usb0/homebrew/PPSA12345/</code>) with <code>eboot.bin</code> inside — do not nest an extra parent folder.</li>
   <li>If using custom <code>scanpath=</code> lines in <code>config.ini</code>, confirm your external drive matches the port number (<code>/mnt/usb0</code> vs <code>/mnt/usb1</code>).</li>
-  <li>Confirm external USB drives are formatted <strong>exFAT</strong> (not NTFS) with an <strong>MBR</strong> partition scheme.</li>
+  <li>Confirm {affiliate_link("ssd", "external USB drives")} are formatted <strong>exFAT</strong> (not NTFS) with an <strong>MBR</strong> partition scheme.</li>
 </ul>
 
 <h2>BFpilot Issues</h2>
@@ -482,6 +525,7 @@ def _page_troubleshooting() -> dict:
 <ul>
   <li>Verify the server supports <strong>SMB2 or SMB3</strong> (legacy SMB1 is not supported).</li>
   <li>Double-check share name, username/password, and firewall rules on the host PC or NAS.</li>
+  <li>For large multi-GB transfers over SMB2/3 or BFpilot, use a wired {affiliate_link("cat6", "Cat6 Ethernet cable")} rather than Wi-Fi for stable throughput.</li>
 </ul>
 """
     return {
@@ -508,7 +552,7 @@ def _page_glossary() -> dict:
         ("download0.dat", "Payload trigger file placed inside the YouTube app directory (/user/download/PPSA0165*/) to run Y2JB Autoloader on PS5."),
         ("ElNino", "WebKit + kernel exploit chain (BreadJS/elnino) supporting PS5 and PS5 Pro firmware 14.00 – 14.42 (14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42). Pairs with Offline ElNino Autoloader (eymenhuda/elnino-autoloader, ELNA00001) and PS5 Payload Manager."),
         ("es7in1", "Multi-exploit PS5/PS4 host platform (es7in1.site) maintained by EchoStretch, commonly reached via Nomadic DNS User's Guide redirects."),
-        ("exFAT", "File system supported by PS5 USB storage for files larger than 4 GB. Recommended with an MBR partition table for backups, ShadowMount+, and Lua saves."),
+        ("exFAT", f"File system supported by PS5 {affiliate_link('usb', 'USB flash drives')} and {affiliate_link('ssd', 'external USB SSDs')} for files larger than 4 GB. Recommended with an MBR partition table for backups, ShadowMount+, and Lua saves."),
         ("FPKG", "Fake Package. Unsigned or converted package usable when kstuff-ng signature patches are active (or mounted via ShadowMount+)."),
         ("FSELF", "Fake Signed ELF. Executable binary patched to run under kstuff-ng signature bypasses."),
         ("HEN (Homebrew Enabler)", "Volatile, memory-resident modification state that enables unsigned PS5 homebrew, FSELFs, and FPKGs until the console cold-boots (provided here via modular payloads like kstuff-ng rather than a single monolith)."),
@@ -647,8 +691,8 @@ def _page_credits() -> dict:
 
 def _page_privacy_policy() -> dict:
     body = f"""
-<p><em>Last updated: December 25, 2026</em></p>
-<p>PS5 Hacks Guide (<code>https://ps5hacks.com</code>) is a static documentation website. This Privacy Policy explains how minimal browser storage and third-party advertising (Google AdSense) interact with your visit.</p>
+<p><em>Last updated: December 26, 2026</em></p>
+<p>PS5 Hacks Guide (<code>https://ps5hacks.com</code>) is a static documentation website. This Privacy Policy explains how minimal browser storage and affiliate links (Amazon Associates) interact with your visit.</p>
 
 <h2>Information We Collect</h2>
 <p>We do <strong>not</strong> offer user accounts, contact forms, newsletters, or server-side tracking databases, and we do not directly collect or store your personal information.</p>
@@ -660,12 +704,12 @@ def _page_privacy_policy() -> dict:
   <li><code>sessionStorage</code> (<code>ps5hacks-selected-exploit</code>) — remembers your selected exploit path during the current tab session so bottom <em>Previous / Next</em> links stay aligned.</li>
 </ul>
 
-<h2>Google AdSense &amp; Third-Party Cookies</h2>
-<p>This website uses <strong>Google AdSense</strong> to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
+<h2>Amazon Associates Affiliate Disclosure</h2>
+<p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
+<p>Selected hardware links on this website (such as USB flash drives, external and internal SSDs, M.2 heatsinks, ESP32 boards, Raspberry Pi hardware, and Cat6 Ethernet cables) are Amazon affiliate links (<code>link.amazon</code>). Clicking these links directs you to Amazon, which may use cookies to track qualifying purchases at no additional cost to you.</p>
 <ul>
-  <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.</li>
-  <li>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
-  <li>To learn more about how Google uses data from sites that use its services, visit <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</li>
+  <li>Affiliate commissions help cover domain and hosting costs without running intrusive banner or pop-up ads.</li>
+  <li>Amazon operates under its own privacy practices; see the <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" target="_blank" rel="noopener">Amazon Privacy Notice</a> for details.</li>
 </ul>
 
 <h2>External Links</h2>
@@ -681,8 +725,8 @@ def _page_privacy_policy() -> dict:
         "slug": "privacy-policy.html",
         "title": "Privacy Policy",
         "seo_title": "Privacy Policy — PS5 Hacks Guide",
-        "description": "Privacy Policy for PS5 Hacks Guide (ps5hacks.com), covering local browser preferences, Google AdSense cookies, external links, and anti-piracy notice.",
-        "keywords": ["PS5 Hacks Guide privacy policy", "ps5hacks.com privacy", "AdSense cookies disclosure"],
+        "description": "Privacy Policy for PS5 Hacks Guide (ps5hacks.com), covering local browser preferences, Amazon Associates affiliate disclosure, external links, and anti-piracy notice.",
+        "keywords": ["PS5 Hacks Guide privacy policy", "ps5hacks.com privacy", "Amazon Associates affiliate disclosure"],
         "schema_type": "TechArticle",
         "priority": 0.4,
         "section_label": "Extras & Reference",
@@ -728,6 +772,7 @@ PAGES_REFERENCE = [
     _page_payload_manager(),
     _page_rest_mode(),
     _page_emulators(),
+    _page_recommended_gear(),
     _page_faq(),
     _page_troubleshooting(),
     _page_glossary(),

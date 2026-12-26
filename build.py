@@ -147,7 +147,6 @@ def validate_site(
     for rel in [
         "404.html",
         "robots.txt",
-        "ads.txt",
         "site.webmanifest",
         "assets/favicon.svg",
         "assets/og-card.png",

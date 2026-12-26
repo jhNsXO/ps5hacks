@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 SITE_NAME = "PS5 Hacks Guide"
 SITE_URL = os.environ.get("PS5HACKS_SITE_URL", "https://ps5hacks.com").rstrip("/")
-LASTMOD = "2026-12-25"
+LASTMOD = "2026-12-26"
 OG_IMAGE_URL = f"{SITE_URL}/assets/og-card.png"
 OG_IMAGE_ALT = "PS5 Hacks Guide — PlayStation 5 Jailbreak, HEN, Homebrew Enabler & FPKG Guide (1.00–14.42)"
 DEFAULT_KEYWORDS = [
@@ -81,6 +81,7 @@ NAV_GROUPS: tuple[NavGroup, ...] = (
             NavItem("payload-manager.html", "PS5 Payload Manager"),
             NavItem("rest-mode-maintenance.html", "Rest Mode & Maintenance"),
             NavItem("emulators.html", "Emulators"),
+            NavItem("recommended-gear.html", "Recommended Gear"),
             NavItem("faq.html", "FAQ"),
             NavItem("troubleshooting.html", "Troubleshooting"),
             NavItem("glossary.html", "Glossary"),
@@ -183,6 +184,50 @@ def obf_email(
     return (
         f'<a class="obf-mail" href="#" data-u="{u}" data-d="{d}" '
         f'rel="nofollow">{html.escape(user)} [at] {d_dots}</a>'
+    )
+
+
+AFFILIATE_LINKS: dict[str, tuple[str, str]] = {
+    "ssd": ("https://link.amazon/B0168rIGK", "external USB SSD"),
+    "nvme": ("https://link.amazon/B093YA68u", "internal PS5 M.2 NVMe SSD"),
+    "heatsink": ("https://link.amazon/B086OTwMF", "PS5 M.2 NVMe heatsink"),
+    "usb": ("https://link.amazon/B01QgNNm9", "USB flash drive"),
+    "esp": ("https://link.amazon/B0gXAQBP2", "ESP32 board"),
+    "rpi": ("https://link.amazon/B09140myT", "Raspberry Pi"),
+    "cat6": ("https://link.amazon/B0i2JhvC1", "Cat6 Ethernet cable"),
+}
+
+
+def affiliate_link(key: str, label: str | None = None) -> str:
+    url, default_label = AFFILIATE_LINKS[key]
+    text = default_label if label is None else label
+    return (
+        f'<a class="aff-link" href="{html.escape(url, quote=True)}" '
+        f'target="_blank" rel="nofollow sponsored noopener noreferrer">'
+        f"{html.escape(text)}</a>"
+    )
+
+
+def gear_card(
+    key: str,
+    title: str,
+    badge_text: str,
+    badge_cls: str,
+    desc: str,
+    cta_label: str = "View on Amazon →",
+) -> str:
+    url, _ = AFFILIATE_LINKS[key]
+    return (
+        '<div class="gear-card">'
+        '<div class="gear-card-head">'
+        f"<strong>{html.escape(title)}</strong>"
+        f'<span class="status-badge {html.escape(badge_cls)}">{html.escape(badge_text)}</span>'
+        "</div>"
+        f"<p>{html.escape(desc)}</p>"
+        f'<a class="btn btn-secondary gear-cta" href="{html.escape(url, quote=True)}" '
+        f'target="_blank" rel="nofollow sponsored noopener noreferrer">'
+        f"{html.escape(cta_label)}</a>"
+        "</div>"
     )
 
 
@@ -751,7 +796,7 @@ def render_page(
                 f"</nav>"
             )
         updated_html = (
-            '<p class="doc-meta">Last updated December 25, 2026 · PS5, PS5 Slim &amp; PS5 Pro (1.00 – 14.42)</p>'
+            '<p class="doc-meta">Last updated December 26, 2026 · PS5, PS5 Slim &amp; PS5 Pro (1.00 – 14.42)</p>'
             if show_updated
             else ""
         )
@@ -786,8 +831,6 @@ def render_page(
   <meta name="twitter:image" content="{html.escape(OG_IMAGE_URL)}">
   <meta name="twitter:image:alt" content="{html.escape(OG_IMAGE_ALT)}">
   <link rel="stylesheet" href="assets/styles.css">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9391605765633010"
-     crossorigin="anonymous"></script>
   <script type="application/ld+json">{json_ld}</script>
   <script>
     (function () {{
@@ -815,6 +858,7 @@ def render_page(
         <footer class="doc-footer">
           <span>Independent educational PS5 homebrew documentation · No piracy or copyrighted files hosted</span>
           <span>{obf_email()} · <a href="privacy-policy.html">Privacy Policy</a> · <a href="credits.html">Credits</a></span>
+          <span class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</span>
         </footer>
       </main>
       {_render_toc(toc)}
