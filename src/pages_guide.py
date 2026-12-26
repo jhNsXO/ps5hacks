@@ -45,12 +45,12 @@ def _page_index() -> dict:
 <p><strong>PS5 CFW vs. HEN:</strong> There is no permanent PS5 Custom Firmware (CFW) that survives a cold boot. Instead, this guide installs a volatile, memory-resident <strong>HEN (Homebrew Enabler)</strong> stack powered by <strong>kstuff-ng</strong>, <strong>nanoDNS</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong> — kept active across sessions using Rest Mode.</p>
 
 <h2>What is PS5 Homebrew / Jailbreaking?</h2>
-<p>Unlike consoles with permanent Custom Firmware (CFW), the PlayStation 5 currently uses a <strong>semi-tethered (volatile) jailbreak</strong>. In the PS5 scene, a <strong>HEN (Homebrew Enabler)</strong> setup unlocks unsigned <strong>PS5 homebrew</strong>, kernel patches, and <strong>FPKG</strong> support in system memory. The go-to entry point across firmware <strong>1.00 – 14.42</strong> is the <strong>WebKit / User's Guide browser</strong> — using <strong>UMTX2</strong> on 1.00–5.50, <strong>ReLapse</strong> on 6.00–13.60 (via <code>itsPLK/ps5-webkit-autoloader</code>), and <strong>ElNino</strong> on 14.00–14.42 (via <code>BreadJS/elnino</code> + Offline ElNino Autoloader <code>ELNA00001</code>). Y2JB and Lua remain available as optional alternatives.</p>
+<p>Unlike consoles with permanent Custom Firmware (CFW), the PlayStation 5 currently uses a <strong>semi-tethered (volatile) jailbreak</strong>. In the PS5 scene, a <strong>HEN (Homebrew Enabler)</strong> setup unlocks unsigned <strong>PS5 homebrew</strong>, kernel patches, and <strong>FPKG</strong> support in system memory. The go-to entry point across firmware <strong>1.00 – 14.42</strong> is the <strong>WebKit / User's Guide browser</strong> — using <strong>UMTX2</strong> on 1.00–5.50, <strong>ReLapse</strong> on 6.00–13.60 (via <code>itsPLK/ps5-webkit-autoloader</code>), and <strong>ElNino</strong> on 14.00–14.42 (via <code>BreadJS/elnino</code> + <code>eymenhuda/elnino-autoloader</code> <code>ELNA00001</code>). Y2JB and Lua remain available as optional alternatives.</p>
 <p>Once set up, your offline home screen Autoloader app automatically boots <strong>PS5 Payload Manager</strong> (<code>pldmgr.elf</code>) to run your modular stack — <strong>nanoDNS</strong>, <strong>kstuff-ng</strong>, <strong>ShadowMount+</strong>, and <strong>BFpilot</strong>.</p>
 
 <h2>What can I do with a jailbroken PS5?</h2>
 <ul>
-  <li>Launch unsigned homebrew applications, utilities, and emulators</li>
+  <li>Launch unsigned homebrew applications, utilities, and <a href="emulators.html">emulators</a></li>
   <li>Run fake-signed executables (FSELFs) and FPKGs via <strong>kstuff-ng</strong></li>
   <li>Auto-mount game backups and folder/container formats (<code>.ffpkg</code>, <code>.ffpfs</code>, UFS, exFAT, PFS) with <strong>ShadowMount+</strong></li>
   <li>Browse, copy, upload, download, extract ZIP/RAR/7z archives, and connect to SMB2/3 shares via <strong>BFpilot</strong></li>
@@ -230,7 +230,7 @@ def _page_get_started() -> dict:
       <tr>
         <td><strong>14.00 – 14.42</strong><br><small>14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42</small></td>
         <td><span class="status-badge blue">Exploitable (New)</span></td>
-        <td>WebKit / User's Guide (<code>BreadJS/elnino</code> + <code>ELNA00001</code>)</td>
+        <td>WebKit / User's Guide (<code>BreadJS/elnino</code> + <code>eymenhuda/elnino-autoloader</code>)</td>
         <td>ElNino</td>
         <td><a href="webkit-elnino.html">WebKit + ElNino</a></td>
       </tr>

@@ -80,6 +80,7 @@ NAV_GROUPS: tuple[NavGroup, ...] = (
         (
             NavItem("payload-manager.html", "PS5 Payload Manager"),
             NavItem("rest-mode-maintenance.html", "Rest Mode & Maintenance"),
+            NavItem("emulators.html", "Emulators"),
             NavItem("faq.html", "FAQ"),
             NavItem("troubleshooting.html", "Troubleshooting"),
             NavItem("glossary.html", "Glossary"),

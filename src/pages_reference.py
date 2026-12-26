@@ -38,7 +38,7 @@ def _page_payload_manager() -> dict:
       </tr>
       <tr>
         <td><strong>ElNino Autoloader</strong> <em>(Go-To 14.xx)</em></td>
-        <td><a href="https://github.com/BreadJS/elnino" target="_blank" rel="noopener">BreadJS/elnino</a></td>
+        <td><a href="https://github.com/eymenhuda/elnino-autoloader" target="_blank" rel="noopener">eymenhuda/elnino-autoloader</a></td>
         <td>User's Guide / Offline home screen app <code>ELNA00001</code> (14.00–14.42)</td>
       </tr>
       <tr>
@@ -156,6 +156,100 @@ def _page_rest_mode() -> dict:
         "priority": 0.75,
         "section_label": "Extras & Reference",
         "is_home": False,
+        "body": body,
+    }
+
+
+def _page_emulators() -> dict:
+    body = f"""
+<p>Native PlayStation 5 homebrew emulators run directly on-console using the PS5's AMD GPU and DualSense controller. An active jailbreak stack (including <strong>kstuff-ng</strong>) is required before launching any emulator package or homebrew folder.</p>
+
+{callout("danger", "Anti-Piracy & Legal Warning", '''
+<p>This guide is strictly for educational homebrew development, hardware preservation, and personal backups of software you legally own. While emulator software itself is legal, downloading copyrighted game ROMs, ISOs, console BIOS images, or decryption keys you do not own is illegal. We do <strong>not</strong> host, distribute, or link to ROMs, BIOS files, or pirated games — always dump your own legally owned cartridges, discs, and system files.</p>
+''')}
+
+<h2>Recommended Emulators (One per System)</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>System(s)</th>
+        <th>Emulator</th>
+        <th>Repository</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Multi-System Retro (33 cores)</strong></td>
+        <td>RetroArch PS5</td>
+        <td><a href="https://github.com/mihawk-99/PS5_RetroArch" target="_blank" rel="noopener">mihawk-99/PS5_RetroArch</a></td>
+        <td>Multi-system retro frontend supporting 33 classic cores (NES, SNES, GBA, Genesis, etc.).</td>
+      </tr>
+      <tr>
+        <td><strong>PlayStation 1 (PS1)</strong></td>
+        <td>PSSwanStation</td>
+        <td><a href="https://github.com/Press5elect/PSSwanStation" target="_blank" rel="noopener">Press5elect/PSSwanStation</a></td>
+        <td>Native PS5 port of SwanStation; requires your own legally dumped PS1 BIOS.</td>
+      </tr>
+      <tr>
+        <td><strong>PlayStation 2 (PS2)</strong></td>
+        <td>PS5SX2</td>
+        <td><a href="https://github.com/Swordpdf/PS5SX2" target="_blank" rel="noopener">Swordpdf/PS5SX2</a></td>
+        <td>Native PS5 port of PCSX2; requires your own legally dumped PS2 BIOS.</td>
+      </tr>
+      <tr>
+        <td><strong>PlayStation 3 (PS3)</strong></td>
+        <td>KB-RPCS3</td>
+        <td><a href="https://github.com/kamb205/KB-RPCS3" target="_blank" rel="noopener">kamb205/KB-RPCS3</a></td>
+        <td>Early alpha — source repo only, no public release download yet.</td>
+      </tr>
+      <tr>
+        <td><strong>Original Xbox</strong></td>
+        <td>OGBox</td>
+        <td><a href="https://github.com/Press5elect/OGBox" target="_blank" rel="noopener">Press5elect/OGBox</a></td>
+        <td>Native Original Xbox emulator for PS5.</td>
+      </tr>
+      <tr>
+        <td><strong>Xbox 360</strong></td>
+        <td>PS5X360</td>
+        <td><a href="https://github.com/BrinooTk/PS5X360" target="_blank" rel="noopener">BrinooTk/PS5X360</a></td>
+        <td>Native Xbox 360 emulator for PS5.</td>
+      </tr>
+      <tr>
+        <td><strong>GameCube &amp; Wii</strong></td>
+        <td>Porpoise</td>
+        <td><a href="https://github.com/elripalda/Porpoise" target="_blank" rel="noopener">elripalda/Porpoise</a></td>
+        <td>Dedicated Dolphin-based GameCube and Wii emulator for PS5.</td>
+      </tr>
+      <tr>
+        <td><strong>Wii U, 3DS, DS &amp; Switch</strong></td>
+        <td>Nightshade</td>
+        <td><a href="https://github.com/Oliv3rmoon/Nightshade" target="_blank" rel="noopener">Oliv3rmoon/Nightshade</a></td>
+        <td>Actively updated multi-Nintendo emulator suite.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Running &amp; Managing Emulators on PS5</h2>
+<ul>
+  <li>Ensure your exploit and <strong>kstuff-ng</strong> stack is active before launching homebrew emulators (see <a href="core-payloads.html">nanoDNS &amp; kstuff-ng</a>).</li>
+  <li>Transfer your own legally dumped backups and BIOS files using <strong>BFpilot</strong> (port <code>5905</code> / SMB2/3) or an <strong>exFAT</strong> (MBR) USB drive. Check each repository's README for exact folder paths, firmware support, and release format (<code>.pkg</code> or homebrew folder for <strong>ShadowMount+</strong>).</li>
+  <li>Experimental and high-end emulators (such as PS3, Xbox 360, or Switch) are under active development — check each GitHub repository's compatibility notes and release page before expecting full-speed gameplay.</li>
+</ul>
+"""
+    return {
+        "slug": "emulators.html",
+        "title": "Emulators",
+        "seo_title": "PS5 Emulators — RetroArch, PS1, PS2, PS3, Xbox & Nintendo Homebrew",
+        "description": "Curated list of native PlayStation 5 homebrew emulators (one per system) with GitHub links: RetroArch PS5, PSSwanStation, PS5SX2, KB-RPCS3, OGBox, PS5X360, Porpoise, and Nightshade.",
+        "keywords": ["PS5 emulators", "PS5 RetroArch", "PS5 PS2 emulator", "PS5SX2", "PSSwanStation", "KB-RPCS3", "OGBox", "PS5X360", "Porpoise PS5", "Nightshade PS5", "PS5 homebrew"],
+        "schema_type": "TechArticle",
+        "priority": 0.8,
+        "section_label": "Extras & Reference",
+        "is_home": False,
+        "show_updated": True,
         "body": body,
     }
 
@@ -407,12 +501,12 @@ def _page_troubleshooting() -> dict:
 
 def _page_glossary() -> dict:
     terms = [
-        ("Autoloader", "Automated PS5 exploit package (go-to: ps5-webkit-autoloader & Offline ElNino Autoloader ELNA00001; optional alternatives: ps5-y2jb-autoloader, ps5-lua-autoloader) that executes a kernel exploit and launches PS5 Payload Manager or autoload.txt without manual .elf transfers."),
+        ("Autoloader", "Automated PS5 exploit package (go-to: ps5-webkit-autoloader & eymenhuda/elnino-autoloader ELNA00001; optional alternatives: ps5-y2jb-autoloader, ps5-lua-autoloader) that executes a kernel exploit and launches PS5 Payload Manager or autoload.txt without manual .elf transfers."),
         ("autoload.txt", "Configuration file read by Autoloaders and managed by PS5 Payload Manager to launch payloads automatically in a defined order (e.g. nanoDNS → ShadowMount+ → kstuff-ng)."),
         ("BFpilot", "Lightweight, browser-based PS5 file manager (ItsBlurf/BFpilot, port 5905, tile BFPL00001) supporting copy/move/upload/download with speed & ETA, ZIP/AES-ZIP/RAR/7z extraction, and SMB2/3 shares."),
         ("CFW", "Custom Firmware. Permanent, boot-time system software modification (not currently available on PS5, which uses volatile memory-resident payloads instead)."),
         ("download0.dat", "Payload trigger file placed inside the YouTube app directory (/user/download/PPSA0165*/) to run Y2JB Autoloader on PS5."),
-        ("ElNino", "WebKit + kernel exploit chain (BreadJS/elnino) supporting PS5 and PS5 Pro firmware 14.00 – 14.42 (14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42). Pairs with Offline ElNino Autoloader (ELNA00001) and PS5 Payload Manager."),
+        ("ElNino", "WebKit + kernel exploit chain (BreadJS/elnino) supporting PS5 and PS5 Pro firmware 14.00 – 14.42 (14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42). Pairs with Offline ElNino Autoloader (eymenhuda/elnino-autoloader, ELNA00001) and PS5 Payload Manager."),
         ("es7in1", "Multi-exploit PS5/PS4 host platform (es7in1.site) maintained by EchoStretch, commonly reached via Nomadic DNS User's Guide redirects."),
         ("exFAT", "File system supported by PS5 USB storage for files larger than 4 GB. Recommended with an MBR partition table for backups, ShadowMount+, and Lua saves."),
         ("FPKG", "Fake Package. Unsigned or converted package usable when kstuff-ng signature patches are active (or mounted via ShadowMount+)."),
@@ -514,7 +608,8 @@ def _page_credits() -> dict:
 
 <h2>PS5 Homebrew &amp; Research Ecosystem</h2>
 <ul>
-  <li><strong>BreadJS, Ascend, GK1899, sidharthify &amp; contributors</strong> — <code>ElNino</code> (<code>14.00 – 14.42</code>) and Offline ElNino Autoloader (<code>ELNA00001</code>)</li>
+  <li><strong>BreadJS, Ascend, GK1899, sidharthify &amp; contributors</strong> — <code>ElNino</code> (<code>14.00 – 14.42</code>)</li>
+  <li><strong>eymenhuda</strong> — <a href="https://github.com/eymenhuda/elnino-autoloader" target="_blank" rel="noopener">elnino-autoloader</a> (Offline ElNino Autoloader <code>ELNA00001</code>)</li>
   <li><strong>itsPLK</strong> — <code>ps5-webkit-autoloader</code>, <code>ps5-payload-manager</code>, <code>ps5-y2jb-autoloader</code>, and <code>ps5-lua-autoloader</code></li>
   <li><strong>drakmor</strong> — <code>nanoDNS</code> and <code>ShadowMountPlus</code> (ShadowMount+)</li>
   <li><strong>EchoStretch, sleirsgoevy, Pharaoh2k &amp; contributors</strong> — <code>kstuff-ng</code> (<code>1.00–13.60</code>) and <code>es7in1.site</code></li>
@@ -525,6 +620,7 @@ def _page_credits() -> dict:
   <li><strong>ItsBlurf</strong> — <code>BFpilot</code> browser-based PS5 file manager (port <code>5905</code>)</li>
   <li><strong>Gezine</strong> — <code>Y2JB</code> YouTube TV V8 exploit framework</li>
   <li><strong>John Törnblom</strong> — Open PS5 payload SDK and ELF loader foundation</li>
+  <li><strong>mihawk-99, Press5elect, Swordpdf, kamb205, BrinooTk, elripalda &amp; Oliv3rmoon</strong> — Native PS5 <a href="emulators.html">homebrew emulators</a> (<code>RetroArch PS5</code>, <code>PSSwanStation</code>, <code>PS5SX2</code>, <code>KB-RPCS3</code>, <code>OGBox</code>, <code>PS5X360</code>, <code>Porpoise</code>, <code>Nightshade</code>)</li>
   <li><strong>TheFlow0, SpecterDev, ChendoChap, Znullptr, abc &amp; scene researchers</strong> — Core WebKit, UMTX, Lapse/ReLapse, and Lua research</li>
 </ul>
 
@@ -540,7 +636,7 @@ def _page_credits() -> dict:
         "title": "Credits",
         "seo_title": "Credits — PS5 Jailbreak & Homebrew Developers",
         "description": "Credits and acknowledgments for PS5 Hacks Guide, www.hacks.guide format inspiration, and PS5 jailbreak and homebrew developers.",
-        "keywords": ["PS5 jailbreak credits", "PS5 homebrew developers", "BreadJS", "itsPLK", "drakmor", "EchoStretch", "ItsBlurf"],
+        "keywords": ["PS5 jailbreak credits", "PS5 homebrew developers", "BreadJS", "eymenhuda", "itsPLK", "drakmor", "EchoStretch", "ItsBlurf"],
         "schema_type": "TechArticle",
         "priority": 0.5,
         "section_label": "Extras & Reference",
@@ -631,6 +727,7 @@ PAGE_404 = _page_404()
 PAGES_REFERENCE = [
     _page_payload_manager(),
     _page_rest_mode(),
+    _page_emulators(),
     _page_faq(),
     _page_troubleshooting(),
     _page_glossary(),
